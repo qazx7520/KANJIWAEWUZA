@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fc">
+<meta name="theme-color" content="#f4f2ed">
 <title>칸지외우자 · JLPT N1~N5 · 강독 · 존경어·겸양어</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo","Yu Gothic","Noto Sans JP",sans-serif;color-scheme:light;--bg:#f5f7fc;--paper:#fff;--text:#1c2943;--muted:#748097;--line:#e0e6ef;--blue:#315aa0;--strong:#263e70}
@@ -100,6 +100,276 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disa
 .keigo-source{font-size:10px;color:#8695aa;margin-top:10px;line-height:1.6}
 @media(max-width:410px){.keigo-section{padding:12px}.keigo-heading h2{font-size:16px}.keigo-choice{font-size:12px}.keigo-mode{font-size:11px}}
 
+
+/* ===== 2026 Kanji Study visual refinement =====
+   Design-only overrides: preserves the complete existing JavaScript and word data. */
+:root{
+  --bg:#f4f2ed;
+  --paper:#fffefa;
+  --text:#273244;
+  --muted:#77818e;
+  --line:#e8e5df;
+  --blue:#334f76;
+  --strong:#223b59;
+  --ink:#253c59;
+  --vermillion:#b85e4e;
+  --jade:#277667;
+  --gold:#bd9868;
+  --shadow:0 15px 42px rgba(39,55,75,.075),0 2px 6px rgba(39,55,75,.025);
+  color-scheme:light;
+}
+html{background:var(--bg)}
+body{
+  background:
+    radial-gradient(ellipse 510px 330px at calc(50% - 440px) 40px,rgba(176,192,205,.15),transparent 75%),
+    radial-gradient(ellipse 470px 390px at calc(50% + 410px) 140px,rgba(204,158,130,.13),transparent 77%),
+    linear-gradient(180deg,#f7f6f2 0,#f4f2ed 540px,#f5f3ee 100%);
+  color:var(--text);font-feature-settings:"kern";letter-spacing:-.012em;
+}
+button,select,input,textarea{font-family:inherit}
+button,select{transition:background-color .17s ease,color .17s ease,border-color .17s ease,box-shadow .17s ease,transform .13s ease}
+button:not(:disabled):active{transform:scale(.985)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(83,118,169,.36);outline-offset:3px}
+.page{max-width:760px;padding:21px 20px 34px;position:relative}
+/* Logo & identity */
+.brand{margin:0 0 16px;gap:8px;min-height:58px}
+.brand-left{gap:12px;min-width:0}
+.brand-symbol{
+  width:49px;height:49px;min-width:49px;border-radius:17px;
+  background:linear-gradient(148deg,#445f7f 0,#283f5e 65%,#1c314b 100%);
+  color:#fff8e8;font-size:27px;font-family:"Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif;
+  box-shadow:inset 0 0 0 1px rgba(249,237,216,.24),0 8px 16px rgba(29,54,86,.20);
+  position:relative;isolation:isolate;
+}
+.brand-symbol:after{content:"";position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;background:#c36d5a;border:3px solid #f6f5f1;border-radius:50%;z-index:-1}
+.brand h1{font-size:clamp(23px,3.8vw,28px);font-weight:850;letter-spacing:-1.05px;color:#243a56;line-height:1.05}
+.brand p{font-size:11px;line-height:1.45;color:#768294;margin-top:6px;letter-spacing:-.02em}
+.brand-right{background:#fff9ee;border:1px solid #e9dfcd;color:#97734d;border-radius:100px;font-size:10px;font-weight:800;box-shadow:0 2px 8px rgba(110,85,58,.045);padding:7px 10px}
+/* Course pickers: visual grouping, without growing the page */
+.toolbar{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,253,.99),rgba(253,250,245,.99));
+  border:1px solid #e7e2d9;border-radius:20px;
+  padding:15px 17px 13px;box-shadow:var(--shadow);
+}
+.toolbar:before{content:"";position:absolute;top:0;left:18px;width:58px;height:3px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#be765f,#dcb58b);pointer-events:none}
+.select-row{gap:12px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.field label{font-size:10px;color:#85909c;font-weight:850;letter-spacing:.055em;margin-bottom:7px}
+.picker,.read-select,.qmode select,.settings-box select{
+  border-color:#dddfe4;background-color:#fff;
+  border-radius:12px;min-height:42px;color:#2d4059;
+  box-shadow:inset 0 1px 1px rgba(50,60,75,.012);
+}
+.picker:focus,.read-select:focus{border-color:#809cbc;box-shadow:0 0 0 3px rgba(55,92,137,.08)}
+.daybar{gap:5px}
+.daybar button{min-width:35px;border:1px solid #e0e2e5;background:#fff;border-radius:11px;color:#526e8a;font-weight:850}
+.daybar button:not(:disabled):hover{background:#eaf0f4;border-color:#ccd8e5}
+.meta-row{margin-top:10px}
+.meta-row p{color:#65778b;font-size:11px;font-weight:760}
+.study-info{font-size:11px;color:#6f839a}
+.basis-details{border:1px solid #e5e4de;background:#faf8f2;color:#667284;border-radius:13px}
+.basis-details strong{color:#876044}
+/* Compact filters */
+.category-strip{margin-top:11px;gap:6px;padding:1px 1px 3px}
+.category-chip{
+  border-color:#e3e5e7;color:#677789;background:#fff;min-height:33px;
+  border-radius:11px;padding:7px 12px;font-weight:800;font-size:11px;
+}
+.category-chip:hover:not(.selected){background:#f3f5f6;border-color:#ced6de;color:#395775}
+.category-chip.selected{background:#344e70;color:#fff;border-color:#344e70;box-shadow:0 4px 9px rgba(52,78,112,.13)}
+.category-summary{color:#82909d;margin-top:5px;font-size:10px}
+/* Navigation: ink-colored tabs, easy to tell apart from content */
+.tabbar{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+  background:#243b55;padding:5px;margin:13px 0 11px;
+  border-radius:15px;box-shadow:0 7px 17px rgba(32,57,86,.14);
+}
+.tabbar button{min-height:40px;padding:7px 4px;border:1px solid transparent;border-radius:11px;color:#d1d9e2;font-size:12px;font-weight:760;white-space:normal;line-height:1.25;letter-spacing:-.04em}
+.tabbar button:hover:not(.current){background:rgba(255,255,255,.10);color:#fff}
+.tabbar button.current{background:#fffdf8;color:#254266;box-shadow:0 2px 10px rgba(3,19,43,.13);font-weight:850}
+/* Shared content */
+.content{
+  background:linear-gradient(155deg,#fffefa 0%,#fff 80%);
+  border:1px solid #e9e5df;border-radius:22px;padding:19px;
+  box-shadow:var(--shadow);
+}
+.cardtop{padding:0 2px;gap:8px}
+.stats{color:#758397;font-size:12px;letter-spacing:-.012em}
+.stats strong{color:#2c5a7b;font-weight:900}
+.star{width:36px;height:36px;min-width:36px;background:#fffdf8;border-color:#e6e4dd;color:#a9afbc;font-size:20px;box-shadow:0 2px 5px #1b3a5d0a}
+.star.active{background:#fff3d4;color:#e2a536;border-color:#f0d49c}
+.bar,.read-track,.keigo-meter{height:6px;background:#eeefec;border-radius:100px;margin:12px 1px 10px}
+.fill,.read-track span,.keigo-meter>div{background:linear-gradient(90deg,#a6b9ba 0%,#628f98 45%,#387c7a 100%);border-radius:100px}
+/* Warm washi-inspired central flash card */
+.wordspace{
+  position:relative;
+  margin:6px 0 0;border:1px solid #ece6dd;border-radius:18px;
+  background:
+    radial-gradient(ellipse 210px 160px at 100% 0%,rgba(221,186,149,.12),transparent 80%),
+    linear-gradient(130deg,#fcfaf6 0%,#f9f8f4 45%,#f7f8f8 100%);
+  min-height:190px;gap:7px;padding:28px 14px 14px;isolation:isolate;
+}
+.wordspace:before{
+  content:"KOTOBA   •   言葉の学習";
+  position:absolute;left:16px;top:12px;pointer-events:none;
+  color:#ac9d8b;font-size:9px;font-weight:850;letter-spacing:.16em;
+}
+.wordspace:after{
+  content:"";position:absolute;right:11px;bottom:11px;
+  width:17px;height:17px;border-radius:50%;border:1px solid rgba(175,112,93,.20);
+  box-shadow:inset 0 0 0 4px rgba(187,100,77,.035);z-index:-1;pointer-events:none;
+}
+.headword{color:#243a56;font-weight:800;font-size:clamp(38px,8.9vw,61px);letter-spacing:-.055em;line-height:1.22}
+.headword.long{font-size:clamp(25px,6vw,39px)}
+.headword.verylong{font-size:clamp(20px,5.1vw,32px)}
+.reading{color:#ae685a;font-size:clamp(17px,4.6vw,21px);font-weight:650;letter-spacing:.065em}
+.meaning{font-size:clamp(16px,4.2vw,20px);font-weight:760;line-height:1.43;color:#42566b}
+.tiny-meta{gap:6px;margin:9px auto 1px}
+.tiny-pill{background:#f0f3f3;color:#65838b;font-size:10px;border:1px solid rgba(67,104,125,.06);border-radius:8px;padding:5px 8px}
+.tiny-pill.accent{background:#e9f5ef;color:#27705e}
+.tiny-pill.mild{background:#fcf3e7;color:#a47c52}
+.tipwrap{margin-top:11px}
+.tip-toggle{background:#f6f7f5;border:1px solid #e6e9e8;border-radius:11px;font-size:12px;color:#59738c;padding:11px 13px}
+.tip-toggle:hover{background:#edf3f3}
+.tipbox{background:#fcfcfa;border-color:#e5e8e5;color:#536679;border-radius:0 0 12px 12px}
+.tipbox b{color:#2c4968}
+/* Action hierarchy */
+.actions{gap:9px;margin-top:12px}
+.action{min-height:45px;border-radius:12px;font-size:13px;background:#fff;border-color:#e1e4e7;font-weight:800}
+.action.alt{background:#f7f9f9;color:#4c6380;border-color:#e4e8ea}
+.action.alt:hover{background:#eaf1f2}
+.action.bad{background:#fff5f1;color:#ae604e;border-color:#f3ded4}
+.action.bad:hover{background:#ffebe4}
+.action.good{background:linear-gradient(135deg,#3d806f,#2e6b62);border-color:#347468;color:#fff;box-shadow:0 4px 11px rgba(42,116,95,.16)}
+.action.good:hover{background:linear-gradient(135deg,#378070,#215d55)}
+.card-footline{margin-top:12px}
+.roundline{color:#8793a1}
+.extra-settings summary{color:#627991}
+.settings-box{background:#f7f7f3;border:1px solid #eeeee8;border-radius:12px}
+.intermission .big{font-size:36px}
+.intermission h2{color:#243e56}
+.intermission button,.qnext,.read-check,.keigo-btn{background:#2b4b6e;color:#fff;box-shadow:0 4px 11px rgba(40,67,101,.13)}
+.intermission button:hover,.qnext:hover,.read-check:hover,.keigo-btn:hover{background:#3d658b}
+/* Quiz */
+.qhead h2,.catalog-top h2,.read-heading h2,.keigo-heading h2{color:#2b425d;font-weight:850;letter-spacing:-.05em}
+.qscore,.qbadge,.read-smalltag,.keigo-tag{background:#f2f1e9;color:#896947;border:1px solid #ece6d8}
+.qmode{border-color:#ecece8}
+.qprompt{background:linear-gradient(135deg,#faf9f5,#f7f9fa);border:1px solid #ede9e1;border-radius:14px;margin:11px 0 10px;min-height:120px;padding:20px 14px;color:#263f5b}
+.choices,.keigo-choices{gap:9px}
+.choice,.keigo-choice{border-color:#e3e5e8;border-radius:13px;background:#fffefa}
+.choice:hover:not(:disabled),.keigo-choice:hover:not(:disabled){border-color:#b9c8d3;background:#f6f9fa}
+.choice.correct,.keigo-choice.ok{background:#eaf7ef;color:#276f54;border-color:#a7d5bc}
+.choice.wrong,.keigo-choice.bad{background:#fff0ed;color:#a9504d;border-color:#e9b9b2}
+.qfeedback{background:#f5f7f5;color:#4f6579}
+/* Catalog */
+.catalog-search{border:1px solid #e1e5e7;border-radius:12px;background:#fefdf9;padding:12px 14px}
+.catalog-search:focus{border-color:#95abb8;outline:3px solid rgba(90,128,153,.13)}
+.list-scroll{border-color:#e8e8e3;border-radius:14px;max-height:420px;min-height:265px;height:min(420px,47vh);background:#fffefa}
+.list-row{border-color:#f0efeb;min-height:57px}
+.list-row:nth-child(2n){background:#fbfaf7}
+.list-word{color:#2c455d}
+.list-reading{color:#ab6a59}
+.list-number{color:#b1aba3}
+.list-meaning{color:#54677a}
+/* Reading worksheet */
+.reading-section,.keigo-section{padding:18px 19px}
+.read-heading h2,.keigo-heading h2{font-size:19px}
+.read-heading p,.keigo-heading p{color:#83909c}
+.read-lesson-field select{background:#f6f7f3;color:#315471}
+.read-pickers{gap:9px;margin-top:13px}
+.read-select{background:#fffefa;border-color:#e1e4e7;border-radius:11px}
+.read-progress,.keigo-progress{color:#60778e}
+.read-topic{color:#60758b}
+.read-prompt{
+  background:linear-gradient(140deg,#fdfbf7,#f8f8f5);border:1px solid #e8e4db;
+  border-left:3px solid #b36e59;border-radius:12px;color:#30465b;line-height:1.85;
+}
+#readHint{background:#fafbf8;border-color:#e7e8e1;color:#6b7c8b}
+.read-input,.keigo-write{background:#fffefa;border:1px solid #dcdfe2;border-radius:12px;color:#2e4154}
+.read-input:focus,.keigo-write:focus{border-color:#779aa9;outline:3px solid rgba(73,120,145,.15)}
+.read-solution{border-color:#e9e7e1}
+.read-dual>div{background:#f7f6f3}
+.read-dual>div:last-child{background:#edf5f4}
+.read-bottom{color:#929ca8}
+.read-source-info{border-color:#eeece5}
+.read-next-paragraph{background:#edf5f4!important;color:#327365!important;border-color:#d4e7e1!important}
+/* Honorific speech */
+.keigo-types{gap:6px}
+.keigo-filter{background:#f5f6f2;border:1px solid #e5e7e2;color:#667989;border-radius:11px}
+.keigo-filter.sel{background:#2e506f;color:#fff;border-color:#2e506f}
+.keigo-modes{background:#eaece9;border-radius:13px}
+.keigo-mode{color:#74818d}
+.keigo-mode.sel{background:#fffefa;color:#284d66;box-shadow:0 2px 9px rgba(57,78,92,.08)}
+.keigo-note{color:#788797}
+.keigo-flash{border:1px solid #e9e3d9;background:linear-gradient(145deg,#fdfaf5,#f7f8f6);border-radius:17px;min-height:177px}
+.keigo-flash .keigo-base{color:#283f5a}
+.keigo-flash .keigo-answer{color:#3c6c83}
+.keigo-flash .keigo-ruby{color:#ad735f}
+.keigo-flash .keigo-example{background:#fffefa}
+.keigo-actions .retry{background:#fff0ec;color:#a85545}
+.keigo-actions .known{background:#eaf5ed;color:#277355}
+.keigo-question,.keigo-prompt{background:#faf9f5;border:1px solid #e9e5dd;color:#2d4660;border-radius:12px}
+.keigo-result{background:#faf9f5}
+.keigo-result h3{color:#2d435b}
+.keigo-feedback{background:#f4f7f5}
+.keigo-write-answer{background:#eaf4f2;border-color:#d8e7e1}
+.keigo-details{border-color:#eeece8}
+.keigo-details summary{color:#526e87}
+.keigo-vocablist{border-color:#e6e6e2}
+.keigo-vocabrow strong{color:#305771}
+/* Footer is intentionally quiet; it should not visually extend the app. */
+.footer{padding-top:13px;color:#929a9f;font-size:10px}
+.footer a,.footer summary{color:#667e92}
+/* Responsive: keep first card in view on a typical mobile screen. */
+@media(max-width:600px){
+ .page{padding:14px 11px 22px}
+ .brand{margin-bottom:12px;min-height:47px}
+ .brand-left{gap:10px}
+ .brand-symbol{width:41px;height:41px;min-width:41px;border-radius:14px;font-size:23px}
+ .brand h1{font-size:23px}
+ .brand p{font-size:10px;margin-top:4px}
+ .brand-right{font-size:9px;padding:6px 8px}
+ .toolbar{padding:13px 11px 10px;border-radius:17px}
+ .select-row{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:8px}
+ .field label{margin-bottom:6px;font-size:10px}
+ .picker{font-size:12px;padding:7px 7px;min-height:39px;border-radius:10px}
+ .daybar{gap:4px}
+ .daybar button{min-width:29px;padding:0 3px;border-radius:9px}
+ .meta-row{margin-top:8px}
+ .category-strip{margin-top:8px}
+ .category-chip{font-size:10px;min-height:30px;padding:6px 10px;border-radius:10px}
+ .tabbar{gap:3px;margin:10px 0 9px;padding:4px;border-radius:13px}
+ .tabbar button{min-height:40px;font-size:11px;padding:5px 2px;border-radius:10px}
+ .content{border-radius:19px;padding:13px 12px}
+ .wordspace{min-height:174px;gap:6px;padding:25px 9px 12px;border-radius:15px;margin-top:4px}
+ .wordspace:before{top:10px;left:11px;font-size:8px}
+ .reading{font-size:18px;min-height:22px}
+ .headword{font-size:clamp(34px,9vw,48px)}
+ .headword.long{font-size:clamp(23px,6.2vw,34px)}
+ .headword.verylong{font-size:clamp(19px,5.2vw,29px)}
+ .meaning{font-size:17px}
+ .tiny-meta{margin:8px auto 0}
+ .tipwrap{margin-top:9px}
+ .tip-toggle{padding:9px 11px}
+ .actions{gap:7px;margin-top:10px}
+ .action{min-height:43px;font-size:12px;border-radius:11px}
+ .card-footline{margin-top:10px}
+ .reading-section,.keigo-section{padding:14px 12px}
+ .read-pickers{gap:7px;margin:12px 0 10px}
+ .read-prompt{max-height:250px}
+ .keigo-flash{min-height:155px}
+ .keigo-types{margin:6px 0 8px}
+ .keigo-heading{margin-bottom:10px}
+}
+@media(max-width:360px){
+ .brand-right{display:none}
+ .tabbar button{font-size:10px}
+ .select-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .daybar button{min-width:26px}
+ .content{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){button,select{transition:none}}
+
 </style>
 </head>
 <body>
@@ -135,10 +405,10 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disa
 </section>
 <nav class="tabbar" aria-label="학습 탭">
  <button type="button" data-tab="study" class="current">암기 카드</button>
- <button type="button" data-tab="quiz">JLPT 문제풀이</button>
+ <button type="button" data-tab="quiz" aria-label="JLPT 문제풀이">문제풀이</button>
  <button type="button" data-tab="catalog">단어 목록</button>
  <button type="button" data-tab="reading">강독 해석</button>
- <button type="button" data-tab="keigo">존경어·겸양어</button>
+ <button type="button" data-tab="keigo" aria-label="존경어·겸양어 학습">경어 학습</button>
 </nav>
 <section id="studySection" class="content" aria-label="단어 암기 카드">
  <div id="studyTop" class="cardtop"><span class="stats" id="roundInfo"></span><div class="rightstat"><span class="stats" id="score"></span><button type="button" id="star" class="star" aria-label="즐겨찾기 추가" aria-pressed="false" title="즐겨찾기">★</button></div></div>
