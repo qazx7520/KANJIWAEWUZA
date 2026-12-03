@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f2ed">
+<meta name="theme-color" content="#edf4f1">
+<link rel="icon" href="data:,">
 <title>칸지외우자 · JLPT N1~N5 · 강독 · 존경어·겸양어</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo","Yu Gothic","Noto Sans JP",sans-serif;color-scheme:light;--bg:#f5f7fc;--paper:#fff;--text:#1c2943;--muted:#748097;--line:#e0e6ef;--blue:#315aa0;--strong:#263e70}
@@ -370,14 +371,152 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 }
 @media(prefers-reduced-motion:reduce){button,select{transition:none}}
 
+#examPanel{margin-top:12px;padding-top:11px;border-top:1px solid #cbd6db}
+#examPanel label{display:block;color:#334756;font-size:13px;font-weight:700;margin-bottom:6px}
+#examScope{width:100%;font-size:15px;min-height:44px}
+#courseMeta,.list-reading,.list-meaning{line-height:1.5}
+@media(max-width:600px){
+ .field label,.category-chip,.tabbar button,.stats{font-size:12px}
+ .action,.picker,.list-reading,.list-meaning{font-size:14px}
+ .select-row{grid-template-columns:minmax(0,1fr)}
+ .tabbar button,.action,.picker{min-height:44px}
+ .meaning{line-height:1.5;overflow-wrap:anywhere}
+}
+:root{--app-ink:#132e29;--app-muted:#46635b;--app-line:#d2e1db;--app-base:#edf4f1;--app-card:#fff;--app-soft:#f2f8f5;--app-accent:#17624f;--app-on:#fff}
+html,body{background:var(--app-base);color:var(--app-ink)}
+.page{max-width:880px}
+.brand{background:var(--app-card);border:1px solid var(--app-line);padding:14px;border-radius:16px}
+.brand h1{color:var(--app-ink)}.brand p{color:var(--app-muted)}.brand-symbol{background:var(--app-accent)}
+.toolbar,.content{background:var(--app-card);border-color:var(--app-line)}
+.tabbar{grid-template-columns:repeat(auto-fit,minmax(82px,1fr));background:var(--app-soft);border-color:var(--app-line)}
+.tabbar button{font-size:14px;min-height:44px;white-space:normal;color:var(--app-muted)}
+.tabbar button.current{background:var(--app-accent);color:var(--app-on)}
+.picker,#examPanel label,#courseMeta,.footer,.footer summary{color:var(--app-muted)}
+#examTitle{font-size:clamp(1.55rem,4vw,2.15rem);margin:0 0 5px;letter-spacing:-.04em}
+#examStudySection{color:var(--app-ink);padding:clamp(16px,4vw,32px)}
+.exam-description,.exam-details,.exam-session-top{color:var(--app-muted);font-size:.9375rem;line-height:1.6}
+.exam-description{margin:4px 0 14px}
+.exam-days{margin:18px 0 10px;padding:0;border:0;min-width:0}
+.exam-days legend,.exam-grid label,#examAnswerForm label{font-weight:700;font-size:.9375rem;margin-bottom:6px}
+#examUnits{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px}
+#examUnits label{display:flex;justify-content:center;align-items:center;gap:5px;padding:6px;min-height:44px;border-radius:9px;border:1px solid var(--app-line);background:var(--app-soft);cursor:pointer}
+#examUnits input{accent-color:var(--app-accent);margin:0}
+.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exam-grid input,.exam-grid select,#examInput{display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid var(--app-line);border-radius:9px;background:var(--app-card);color:var(--app-ink);font-weight:400}
+.exam-grid label input,.exam-grid label select{margin-top:5px}
+.exam-link,.exam-primary{min-height:44px;font-size:.9375rem;font-weight:750;padding:8px 12px;border:0;border-radius:9px}
+.exam-link{color:var(--app-accent);background:transparent;text-decoration:underline;text-underline-offset:3px}.exam-primary{background:var(--app-accent);color:var(--app-on);margin:8px 0}
+.exam-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0 6px}
+.exam-metrics div{border-radius:10px;background:var(--app-soft);padding:8px 2px;text-align:center;color:var(--app-muted);font-size:.875rem}
+.exam-metrics strong{display:block;font-size:1.5rem;color:var(--app-ink)}
+#examStudySection progress{width:100%;height:8px;accent-color:var(--app-accent)}
+.exam-session-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#examPromptCard{text-align:center;background:var(--app-soft);border-radius:15px;margin-top:12px;padding:clamp(12px,4vw,26px)}
+.exam-prompt{font-size:clamp(1.4rem,6vw,2.5rem);font-weight:800;margin:10px 0 20px;overflow-wrap:anywhere}
+.exam-prompt rt{font-size:.48em;color:var(--app-accent)}
+#examAnswerForm{max-width:36rem;margin:auto}
+.exam-details{margin-top:8px}.exam-details summary{cursor:pointer}
+.record-tools{text-align:center;margin-top:8px}.record-tools p{margin:0;color:var(--app-muted)}
+#themeMode{min-height:44px;max-width:100%;border:1px solid var(--app-line);border-radius:9px;background:var(--app-card);color:var(--app-ink);padding:4px;font-size:.875rem}
+[data-theme=dark]{color-scheme:dark;--app-ink:#e5f2ed;--app-muted:#b4cbc2;--app-line:#36534a;--app-base:#10221e;--app-card:#172c27;--app-soft:#203b33;--app-accent:#9be1c7;--app-on:#12382e}
+[data-theme=dark] :is(.wordspace,.picker,.daybar button,.category-chip,.read-select,.read-prompt,.read-input,#readHint,.read-dual>div,.keigo-flash,.keigo-modes,.keigo-filter,.keigo-note,.keigo-example,.keigo-result,.keigo-vocabrow,.tip-toggle,.tipbox,.catalog-search,.list-row,.choice,.settings-box,.settings-box select,.intermission,.basis-details,.action.alt,.qmode select,.qfeedback){background:var(--app-soft);color:var(--app-ink);border-color:var(--app-line)}
+[data-theme=dark] :is(.headword,.reading,.meaning,.stats,.stats strong,.roundline,.read-heading h2,.read-heading p,.read-topic span,.read-progress,.read-write-label,.read-pickers label,.read-hinttext,.read-solution p,.keigo-heading h2,.keigo-heading p,.keigo-progress,.keigo-flash div,.keigo-flash small,.keigo-flash p,.keigo-source,.keigo-details,.list-reading,.list-meaning,.list-word,.tipbox b,.qprompt,.intermission p,.field label){color:var(--app-muted)}
+[data-theme=dark] :is(.choice.correct,.category-chip.selected,.keigo-filter.sel,.keigo-mode.sel){background:var(--app-accent);color:var(--app-on)}
+[data-theme=dark] .choice.wrong{background:#693935;color:#fff}
+@media(max-width:510px){.exam-grid{grid-template-columns:minmax(0,1fr);gap:6px}#examSolution .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#examPlanSettings .exam-grid{margin-top:10px}
+.exam-start-actions{display:flex;flex-wrap:wrap;gap:8px}
+.exam-start-actions button{margin:0}
+#examResume:not(.is-hidden),.has-active-session #examStart{border:1px solid var(--app-line);background:var(--app-soft);color:var(--app-accent)}
+.has-active-session #examResume:not(.is-hidden){background:var(--app-accent);color:var(--app-on)}
+#examStatus:empty{display:none}
+.exam-prompt-hint{display:block;margin-top:6px;font-size:clamp(1rem,3vw,1.2rem);font-weight:650;color:var(--app-muted)}
+.exam-answer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.exam-answer-actions button{margin:0}
+#examSolutionTitle{margin:0;font-size:1rem;color:var(--app-muted)}
+#examOwn{overflow-wrap:anywhere}
+
+@media(max-width:700px), (pointer:coarse) and (max-height:500px){
+ .page{
+  padding:calc(8px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    calc(20px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+ }
+ .brand{gap:6px;margin-bottom:8px;padding:8px 10px}
+ .brand h1{font-size:1.25rem}
+ .brand p{font-size:.75rem;line-height:1.4}
+ .brand-left{min-width:0}
+ .brand-symbol{flex-shrink:0}
+ #themeMode{flex-shrink:0;font-size:1rem}
+ .tabbar{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0}
+ .tabbar button{font-size:.875rem}
+ .toolbar,.content{padding:14px}
+ .tabbar button,.action,.picker,.daybar button,.category-chip,.choice,.star,.read-select,.read-check,
+ .keigo-filter,.keigo-mode,.keigo-btn,.keigo-actions button,.qnext,.catalog-search,.qmode select,
+ .tip-toggle,#examUnits label,.exam-primary,.exam-link{min-height:44px}
+ .daybar button,.star{min-width:44px}
+ .picker,.catalog-search,.read-select,.read-input,#keigoMain textarea,#keigoMain input,.qmode select,
+ .settings-box select,.exam-grid input,.exam-grid select,#examInput{font-size:1rem}
+ .category-strip,.keigo-types{flex-wrap:wrap}
+ .category-chip,.keigo-filter,.keigo-mode,.choice,.action,.read-check,.keigo-btn,.keigo-actions button{font-size:.9375rem}
+ .settings-box select{max-width:100%;min-height:44px}
+ .catalog-search{margin-bottom:10px}
+ .list-scroll{height:auto;min-height:0;max-height:none;overflow:visible;overscroll-behavior:auto;background:var(--app-card);border-color:var(--app-line)}
+ .list-row{grid-template-columns:2rem minmax(0,1fr);align-items:start;gap:2px 8px;padding:12px 9px;border-color:var(--app-line)}
+ .list-row:nth-child(2n){background:var(--app-soft)}
+ .list-number{grid-row:span 2;padding-top:4px}
+ .list-word{font-size:1.0625rem;line-height:1.45;overflow-wrap:anywhere}
+ .list-meaning{grid-column:2;font-size:.9375rem;overflow-wrap:anywhere}
+ .reading-section[data-unit] .read-prompt{max-height:none;overscroll-behavior:auto}
+ #examStudySection{padding:14px}
+ #examTitle{margin:0;font-size:1.5rem}
+ .exam-days{margin:10px 0 4px}
+ .exam-days legend{margin-bottom:4px}
+ #examUnits{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #examUnits label{min-height:44px}
+ #examAll{padding-inline:0}
+ #examAdvice{margin:0 0 9px;font-size:.875rem;line-height:1.45}
+ .exam-start-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ .exam-start-actions button,.exam-answer-actions button,#examSolution .action{min-height:48px;font-size:1rem}
+ #examStart{grid-row:1}
+ .has-active-session #examStart{grid-row:auto}
+ .exam-metrics{margin-top:10px}
+ .exam-metrics div{padding:6px 2px}
+ .exam-details summary{display:flex;align-items:center;gap:8px;min-height:44px}
+ .exam-details summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-inline:3px 2px}
+ .exam-details[open] summary::before{transform:rotate(45deg)}
+ body[data-exam-practice] :is(.brand,.tabbar,.record-tools,.footer){display:none}
+ body[data-exam-practice] #examStudySection{padding:12px}
+ #examPromptCard{padding:12px;margin-top:6px}
+ #examInstruction{margin:0;font-size:.9375rem;line-height:1.45}
+ .exam-prompt{margin:7px 0 12px;font-size:clamp(1.5rem,8.3vw,2.5rem);line-height:1.4}
+ #examPromptCard form{text-align:left}
+ #examInput{min-height:48px;scroll-margin-block:12px}
+ #examAnswerForm label{display:block;margin-bottom:4px}
+ #examPractice #examStar{width:44px;height:44px}
+ #examPosition{font-variant-numeric:tabular-nums;font-weight:700}
+ #examSessionMeter{display:block;margin:3px 0}
+ body[data-exam-practice=answer] .exam-question{display:none}
+ #examMeaning{margin:0 0 8px;font-weight:700;overflow-wrap:anywhere}
+ #examOwn{margin-bottom:8px}
+}
+@media(max-width:360px){
+ .brand p{display:none}
+ .brand h1{font-size:1.125rem}
+}
+@media(max-width:700px) and (max-height:475px) and (orientation:landscape){
+ #examPromptCard{padding:8px 12px}
+ .exam-prompt{font-size:1.55rem}
+}
 </style>
 </head>
 <body>
 <main class="page">
-<header class="brand"><div class="brand-left"><div class="brand-symbol" aria-hidden="true">字</div><div><h1>칸지외우자</h1><p>진우씨가 만듦 · 시험에 써먹는 어휘 학습</p></div></div><span class="brand-right">어휘 · 강독 · 경어</span></header>
+<header class="brand"><div class="brand-left"><div class="brand-symbol" aria-hidden="true">字</div><div><h1>칸지외우자</h1><p>진우씨가 만듦 · 시험에 써먹는 어휘 학습</p></div></div><select id="themeMode" aria-label="화면 테마"><option value="system">시스템 테마</option><option value="light">밝게</option><option value="dark">어둡게</option></select></header>
 <section class="toolbar" aria-label="학습 과정 설정">
   <div class="select-row">
     <div class="field"><label for="coursePicker">학습 영역</label><select id="coursePicker" class="picker">
+      <option value="finalExam">한자 기말고사 · 4주차 148개</option>
       <option value="n2">JLPT N2 · 핵심 600개</option>
       <option value="n1">JLPT N1 · 핵심 600개</option>
       <option value="n3">JLPT N3 · 교재 기반 621개</option>
@@ -392,18 +531,25 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </select></div>
     <div class="field" id="dayControl"><label for="dayPicker">일차별 누적 학습</label><div class="daybar"><button type="button" id="dayPrev" aria-label="이전 일차">‹</button><select id="dayPicker" class="picker" aria-label="학습 일차"></select><button type="button" id="dayNext" aria-label="다음 일차">›</button></div></div>
   </div>
+  <div id="jlptRangeControl" class="field is-hidden"><label for="jlptRange">일차 학습 범위</label><select class="picker" id="jlptRange"><option value="cumulative">선택 일차까지 누적</option><option value="new">선택 일차 신규만</option></select></div>
+  <div id="examPanel" class="is-hidden">
+    <label for="examScope">기말고사 학습 범위</label>
+    <select id="examScope" class="picker"></select>
+  </div>
   <div class="meta-row"><p id="courseMeta">신규 30개 · 누적 30개</p><button type="button" class="study-info" id="basisToggle" aria-expanded="false" aria-controls="basis">선정 기준 · 안내 <span id="basisArrow">⌄</span></button></div>
   <div class="category-strip" id="categoryStrip" role="group" aria-label="단어 종류별 보기">
     <button type="button" class="category-chip selected" data-category="all" aria-pressed="true">전체</button>
     <button type="button" class="category-chip" data-category="kanji" aria-pressed="false">한자 단어</button>
     <button type="button" class="category-chip" data-category="adverb" aria-pressed="false">부사</button>
     <button type="button" class="category-chip" data-category="similar" aria-pressed="false">유사어</button>
-    <button type="button" class="category-chip" data-category="mimetic" aria-pressed="false">의태어</button>
+    <button type="button" class="category-chip" data-category="mimetic" aria-pressed="false">의성어·의태어</button>
+    <button type="button" class="category-chip" data-category="weak" aria-pressed="false">취약 어휘</button>
   </div>
   <div id="categorySummary" class="category-summary" aria-live="polite"></div>
   <div id="basis" class="basis-details is-hidden"><strong>학습 원칙</strong> — 배울 가치가 있는가? JLPT의 한자 읽기·문맥·유의어·용법·독해에 실제 도움이 되는가? 이 두 가지를 우선합니다. N1~N5 모두 비공식 학습용 어휘이며, 교재 수록 여부와 실제 JLPT 기출 출제 여부는 별개입니다. 원문이 이미지형이라 일부 전사 항목은 추가 확인이 필요할 수 있습니다.</div>
 </section>
 <nav class="tabbar" aria-label="학습 탭">
+ <button type="button" data-tab="exam">기말 대비</button>
  <button type="button" data-tab="study" class="current">암기 카드</button>
  <button type="button" data-tab="quiz" aria-label="JLPT 문제풀이">문제풀이</button>
  <button type="button" data-tab="catalog">단어 목록</button>
@@ -416,7 +562,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
  <div id="retryPrompt" class="intermission is-hidden"><div class="big">📖</div><h2>못 외운 단어를 다시 외워봐요!</h2><p>다시 볼 단어가 <strong id="retryCount">0</strong>개 있어요.<br>준비되면 이어서 공부해요.</p><button id="beginRetry" type="button">다시 외우기</button></div>
  <div id="roundDone" class="intermission is-hidden"><div class="big">🎉</div><h2 id="roundDoneTitle">1회독 완료!</h2><p id="roundDoneText">이번 회독의 단어를 모두 외웠어요.</p><button id="startNext" type="button">다음 회독 시작</button></div>
  <div id="studyContent">
-   <div class="wordspace"><div id="reading" class="reading concealed"></div><div id="word" class="headword"></div><div id="meaning" class="meaning concealed"></div></div>
+   <div class="wordspace"><div id="reading" lang="ja" class="reading concealed"></div><div id="word" lang="ja" class="headword"></div><div id="meaning" class="meaning concealed"></div></div>
    <div id="cardMeta" class="tiny-meta"></div>
    <div class="tipwrap" id="tipWrap"><button type="button" id="tipToggle" class="tip-toggle" aria-expanded="false"><span>＋ JLPT 학습 포인트</span><span>⌄</span></button><div class="tipbox is-hidden" id="tipBox"></div></div>
    <div class="actions"><button type="button" id="showReading" class="action alt">후리가나 보기</button><button type="button" id="showMeaning" class="action alt">한국어 뜻 보기</button><button type="button" id="wrong" class="action bad">✕ 다시 외우기</button><button type="button" id="known" class="action good">✓ 외웠음</button></div>
@@ -489,9 +635,92 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   </details>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="keigo-source">분류 근거: 일본 문화청 <a href="https://www.bunka.go.jp/seisaku/kokugo_nihongo/kokugo_shisaku/keigo/chapter2/detail.html" target="_blank" rel="noopener noreferrer">「敬語の指針」</a> (2007). 기출이 아닌 자체 예문·문제.</p><button type="button" id="keigoReset" class="keigo-reset">선택 영역 회독 초기화</button></div>
 </section>
+<section id="examStudySection" class="content is-hidden" aria-labelledby="examTitle">
+  <div id="examSetup">
+    <h2 id="examTitle" tabindex="-1">기말고사 대비</h2>
+    <fieldset class="exam-days"><legend>시험 범위</legend>
+      <div id="examUnits"></div>
+      <button type="button" class="exam-link" id="examAll">전체 선택</button>
+    </fieldset>
+    <p id="examAdvice" class="exam-description" role="status"></p>
+    <div class="exam-start-actions">
+      <button type="button" class="exam-primary is-hidden" id="examResume">이어서 학습</button>
+      <button type="button" class="exam-primary" id="examStart">학습 시작</button>
+    </div>
+    <p id="examStatus" role="status" class="exam-description"></p>
+    <div class="exam-metrics" aria-label="선택 범위 학습 통계">
+      <div>미학습<strong id="examNewCount">0</strong></div>
+      <div>오늘 복습<strong id="examDueCount">0</strong></div>
+      <div>취약<strong id="examWeakCount">0</strong></div>
+      <div>숙련<strong id="examDoneCount">0</strong></div>
+    </div>
+    <progress id="examMeter" max="148" value="0" aria-label="선택 범위 숙련 단어"></progress>
+    <div class="exam-grid">
+      <label>학습 방식
+        <select id="examMode">
+          <option value="daily">오늘 학습 · 복습 후 신규</option>
+          <option value="new">신규 단어만</option>
+          <option value="review">선택 일차 누적 복습</option>
+          <option value="all">선택 범위 전체 학습</option>
+          <option value="weak">오답 집중</option>
+          <option value="favorite">즐겨찾기 복습</option>
+          <option value="test">실전 테스트 · 최대 30문제</option>
+        </select>
+      </label>
+      <label>출제 방향
+        <select id="examDirection">
+          <option value="mixed">혼합</option>
+          <option value="reading">한자 → 읽기</option>
+          <option value="meaning">한자 → 한국어 뜻</option>
+          <option value="writing">한국어 뜻 + 읽기 → 일본어 표기</option>
+        </select>
+      </label>
+    </div>
+    <details class="exam-details" id="examPlanSettings"><summary>시험일과 하루 신규 목표 설정</summary>
+    <div class="exam-grid">
+      <label>시험일 <input id="examDate" type="date"></label>
+      <label>하루 신규 목표 <input id="examGoal" type="number" min="1" max="148" step="1" value="25"></label>
+    </div>
+    </details>
+    <details class="exam-details"><summary>복습 일정과 숙련도 기준</summary><p>정확히 회상할 때마다 다음 복습을 1·3·7·14·30일 뒤로 잡습니다. 오답은 오늘 다시 볼 목록에 들어갑니다. 서로 다른 날에 세 번 이상 연속으로 회상하면 숙련으로 표시합니다. 기존 회독 기록으로 학습 여부와 오답을 확인하고, 새 복습 간격은 이 화면에서 답을 채점한 뒤부터 계산합니다.</p></details>
+  </div>
+  <div id="examPractice" class="is-hidden">
+    <div class="exam-session-top"><button type="button" id="examExit" class="exam-link">학습 설정으로</button><span id="examPosition"></span><button type="button" id="examStar" class="star" aria-label="즐겨찾기 추가" aria-pressed="false">★</button></div>
+    <progress id="examSessionMeter" max="1" value="0" aria-label="세션 진행률"></progress>
+    <div id="examPromptCard">
+      <div class="exam-question">
+        <p id="examInstruction" class="exam-description"></p>
+        <p id="examPrompt" tabindex="-1" class="exam-prompt"></p>
+      </div>
+      <form id="examAnswerForm">
+        <label for="examInput">내 답</label>
+        <input id="examInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="examInstruction">
+        <div class="exam-answer-actions">
+          <button type="button" class="exam-link" id="examSkip">모르겠어요</button>
+          <button class="exam-primary" id="examCheck" type="submit">정답 확인</button>
+        </div>
+      </form>
+      <div id="examSolution" class="is-hidden" aria-live="polite">
+        <h2 id="examSolutionTitle" tabindex="-1">정답</h2>
+        <p class="exam-prompt"><ruby lang="ja"><span id="examWord"></span><rt id="examReading"></rt></ruby></p>
+        <p id="examMeaning"></p>
+        <p id="examOwn" class="exam-description"></p>
+        <div class="exam-grid"><button type="button" class="action bad" id="examMiss">다시 외우기</button><button type="button" class="action good" id="examKnow">정확히 회상함</button></div>
+      </div>
+    </div>
+    <div id="examResult" class="is-hidden" aria-live="polite"></div>
+  </div>
+</section>
+<section class="record-tools" aria-label="학습 기록 관리">
+  <button type="button" id="backupRecords" class="exam-link">기록 백업</button>
+  <button type="button" id="restoreRecords" class="exam-link">백업 불러오기</button>
+  <input type="file" id="backupFile" accept=".json,application/json" hidden>
+  <p id="storageStatus" role="status"></p>
+</section>
 <footer class="footer">학습 기록은 이 브라우저에만 저장됩니다. N1~N5의 급수별·일차별 기록은 독립적입니다.<details><summary>자료 출처와 주의사항</summary><p>N1은 기존 자체 선별 어휘 600개를, N2는 제공된 『JLPT 한끝 N2』 단어연습장을 참고하여 학습 목적에 맞게 선별·재배치했습니다. 일본어 표기와 읽기·자체 정리한 뜻을 사용했습니다. 출판사 교재의 수록 여부는 JLPT 공식 기출 확인과 다르며, N1/N2의 공식 전체 어휘 목록은 공개되어 있지 않습니다. 사용자 제공 교재에 기반한 자료를 공개 배포할 때에는 교재의 이용·저작권 조건을 확인하세요. 분류 필터는 학습 편의를 위한 자체 태그이며, 유사어는 뜻과 용법을 비교해 볼 만한 묶음을 뜻합니다. 의태어와 의성어를 혼동하지 않도록 선정했고, 일부 어휘는 분류에서 빠질 수 있습니다.</p><a href="https://www.jlpt.jp/e/guideline/testsections.html" target="_blank" rel="noopener">JLPT 공식 문제 구성</a></details></footer>
 </main>
 <script>
+'use strict';
 const jinwooData=[[1,"生かす","いかす","살리다, 활용하다"],[1,"生やす","はやす","기르다, 자라게 하다"],[1,"開ける","ひらける","열리다, 개화하다"],[1,"閉ざす","とざす","닫다, 막다"],[1,"映える","はえる","돋보이다, 빛나다"],[1,"教わる","おそわる","배우다, 가르침받다"],[1,"試みる","こころみる","시도하다"],[1,"新た","あらた","새로운, 새로움"],[1,"強いる","しいる","강요하다"],[1,"好む","このむ","좋아하다, 선호하다"],[1,"重なる","かさなる","겹치다"],[1,"外す","はずす","떼다, 풀다, 벗다"],[1,"後","のち","뒤, 나중"],[1,"冷える","ひえる","차가워지다"],[1,"冷ます","さます","식히다"],[1,"汚す","よごす","더럽히다"],[1,"汚す","けがす","더럽히다, 명예를 훼손하다"],[1,"逃がす","にがす","놓아주다, 놓치다"],[1,"逃す","のがす","놓치다"],[1,"抱く","いだく","품다, 마음에 지니다"],[1,"抱える","かかえる","안다, 떠안다"],[2,"危うい","あやうい","위태롭다, 위험하다"],[2,"危ぶむ","あやぶむ","걱정하다, 위태롭게 여기다"],[2,"触れる","ふれる","닿다, 접촉하다"],[2,"凍える","こごえる","추위에 얼다"],[2,"頼る","たよる","의지하다"],[2,"頼もしい","たのもしい","믿음직스럽다"],[2,"連なる","つらなる","이어지다, 줄지어 있다"],[3,"平たい","ひらたい","평평하다, 납작하다"],[3,"平らな","たいら","평평한"],[3,"訪れる","おとずれる","방문하다"],[3,"訪ねる","たずねる","찾아가다, 방문하다"],[3,"負かす","まかす","이기다, 패배시키다"],[3,"負う","おう","지다, 떠맡다"],[3,"老いる","おいる","늙다"],[3,"老ける","ふける","늙어 보이다"],[3,"交わる","まじわる","교류하다, 사귀다"],[3,"交える","まじえる","주고받다, 섞다"],[3,"交わす","かわす","주고받다, 교환하다"],[3,"厳しい","きびしい","엄격하다, 혹독하다"],[3,"厳かな","おごそか","엄숙한"],[3,"染みる","しみる","스며들다"],[3,"染まる","そまる","물들다"],[3,"潜る","もぐる","잠수하다"],[3,"潜む","ひそむ","숨어 있다"],[3,"焦げる","こげる","타다, 눋다"],[3,"焦る","あせる","초조해하다"],[3,"弾く","ひく","(악기를) 연주하다"],[3,"弾む","はずむ","튀다, 들뜨다"],[3,"弾","たま","탄환, 총알"],[3,"滑る","すべる","미끄러지다"],[3,"滑らかな","なめらか","매끄러운"],[3,"覆う","おおう","덮다"],[3,"覆す","くつがえす","뒤집다, 전복하다"],[4,"盛ん","さかん","활발함, 성함"],[4,"盛り","さかり","한창때, 절정"],[4,"盛る","もる","담다, 쌓다"],[4,"怠ける","なまける","게으름 피우다"],[4,"怠る","おこたる","게을리하다"],[4,"跳ぶ","とぶ","뛰다, 도약하다"],[4,"跳ねる","はねる","뛰어오르다"],[5,"辺り","あたり","주변, 근처"],[5,"怒り","いかり","분노"],[5,"周り","まわり","주위"],[5,"狩り","かり","사냥"],[5,"誇り","ほこり","자부심"],[5,"勢い","いきおい","기세"],[5,"潤い","うるおい","윤기, 촉촉함"],[5,"斜め","ななめ","비스듬함, 사선"],[5,"眺め","ながめ","전망, 경치"],[5,"細やかな","こまやか","세심한, 섬세한"],[5,"健やかな","すこやか","건강한"],[5,"速やかな","すみやか","신속한"],[5,"和やかな","なごやか","온화한"],[5,"憎い","にくい","밉다"],[5,"幼い","おさない","어리다"],[5,"快い","こころよい","기분 좋다, 유쾌하다"],[5,"貴い","とうとい","귀하다, 고귀하다"],[5,"醜い","みにくい","추하다"],[5,"渋い","しぶい","떫다, 수수하다"],[5,"生臭い","なまぐさい","비리다"],[5,"久しい","ひさしい","오래되다"],[5,"著しい","いちじるしい","현저하다"],[5,"寂しい","さびしい","외롭다, 쓸쓸하다"],[5,"激しい","はげしい","격렬하다"],[5,"怪しい","あやしい","수상하다"],[5,"卑しい","いやしい","비열하다, 천하다"],[6,"惜しい","おしい","아깝다"],[6,"慌ただしい","あわただしい","어수선하다, 분주하다"],[6,"甚だしい","はなはだしい","매우 심하다"],[6,"懐かしい","なつかしい","그립다"],[6,"騒がしい","さわがしい","시끄럽다, 소란스럽다"],[6,"紛らわしい","まぎらわしい","헷갈리기 쉽다"],[6,"煩わしい","わずらわしい","번거롭다, 귀찮다"],[6,"悩ましい","なやましい","고민스럽다"],[6,"勇ましい","いさましい","용맹스럽다"],[6,"華々しい","はなばなしい","화려하다"]];
 const jinwoo456Data=[[1,"扱う","あつかう","취급하다, 다루다"],[1,"伴う","ともなう","동반하다"],[1,"狂う","くるう","미치다, 어긋나다"],[1,"誓う","ちかう","맹세하다"],[1,"奪う","うばう","빼앗다"],[1,"慕う","したう","사모하다, 우러르다"],[1,"繕う","つくろう","수선하다, 꾸미다"],[1,"償う","つぐなう","보상하다, 속죄하다"],[1,"縫う","ぬう","꿰매다"],[1,"補う","おぎなう","보충하다"],[1,"賄う","まかなう","조달하다, 충당하다"],[1,"損なう","そこなう","해치다, 손상시키다"],[1,"履く","はく","신다"],[1,"敷く","しく","깔다"],[1,"渇く","かわく","마르다, 목마르다"],[1,"描く","えがく","그리다, 묘사하다"],[1,"裁く","さばく","재판하다, 심판하다"],[1,"嘆く","なげく","한탄하다"],[1,"導く","みちびく","이끌다, 인도하다"],[1,"驚く","おどろく","놀라다"],[1,"貫く","つらぬく","관철하다, 꿰뚫다"],[1,"赴く","おもむく","향하다, 가다"],[1,"輝く","かがやく","빛나다"],[1,"注ぐ","そそぐ","붓다, 쏟다"],[1,"担ぐ","かつぐ","메다, 짊어지다"],[1,"防ぐ","ふせぐ","막다, 방지하다"],[1,"稼ぐ","かせぐ","벌다"],[1,"卸す","おろす","도매로 팔다"],[1,"脅す","おどす","협박하다"],[1,"崩す","くずす","무너뜨리다"],[1,"志す","こころざす","뜻을 두다, 지망하다"],[1,"催す","もよおす","개최하다, 느끼다"],[1,"促す","うながす","재촉하다, 촉진하다"],[1,"浸す","ひたす","담그다, 적시다"],[1,"施す","ほどこす","베풀다, 시행하다"],[1,"縛る","しばる","묶다"],[1,"絞る","しぼる","짜다"],[1,"迫る","せまる","다가오다, 임박하다"],[1,"殴る","なぐる","때리다"],[1,"釣る","つる","낚다"],[1,"掘る","ほる","파다"],[1,"織る","おる","짜다"],[1,"飾る","かざる","장식하다"],[1,"謝る","あやまる","사과하다"],[1,"至る","いたる","이르다, 도달하다"],[1,"劣る","おとる","뒤떨어지다"],[1,"腐る","くさる","썩다"],[1,"濁る","にごる","탁해지다"],[1,"粘る","ねばる","끈적거리다, 끈기 있게 버티다"],[1,"黙る","だまる","침묵하다"],[1,"悟る","さとる","깨닫다"],[1,"募る","つのる","모집하다"],[1,"葬る","ほうむる","매장하다"],[1,"茂る","しげる","무성해지다"],[1,"陥る","おちいる","빠지다, 함정에 걸리다"],[1,"遮る","さえぎる","가로막다"],[1,"偏る","かたよる","치우치다"],[1,"滞る","とどこおる","정체되다, 밀리다"],[1,"賜る","たまわる","내리시다"],[1,"携わる","たずさわる","종사하다, 관여하다"],[1,"関わる","かかわる","관여하다"],[1,"営む","いとなむ","운영하다, 영위하다"],[1,"拝む","おがむ","절하다, 기도하다"],[1,"絡む","からむ","얽히다"],[1,"励む","はげむ","힘쓰다, 노력하다"],[1,"踏む","ふむ","밟다"],[1,"恨む","うらむ","원망하다"],[1,"阻む","はばむ","가로막다"],[1,"酌む","くむ","술을 따르다"],[1,"煮る","にる","조리다"],[1,"射る","いる","쏘다"],[1,"用いる","もちいる","사용하다"],[1,"率いる","ひきいる","이끌다, 통솔하다"],[1,"報いる","むくいる","보답하다"],[1,"悔いる","くいる","후회하다"],[1,"帯びる","おびる","띠다, 지니다"],[1,"備える","そなえる","대비하다, 갖추다"],[1,"蓄える","たくわえる","축적하다, 저축하다"],[1,"訴える","うったえる","호소하다, 고소하다"],[1,"控える","ひかえる","삼가다, 자제하다"],[1,"鍛える","きたえる","단련하다"],[1,"暴れる","あばれる","날뛰다"],[1,"枯れる","かれる","시들다, 마르다"],[1,"隠れる","かくれる","숨다"],[1,"垂れる","たれる","늘어지다, 떨어지다"],[1,"漏れる","もれる","새다, 누출되다"],[1,"膨れる","ふくれる","부풀다"],[1,"離れる","はなれる","떨어지다, 떠나다"],[1,"揺れる","ゆれる","흔들리다"],[1,"伏せる","ふせる","엎드리다, 숨기다"],[1,"載せる","のせる","싣다, 게재하다"],[1,"改める","あらためる","고치다, 새롭게 하다"],[1,"定める","さだめる","정하다"],[1,"慰める","なぐさめる","위로하다"],[1,"褒める","ほめる","칭찬하다"],[1,"緩める","ゆるめる","느슨하게 하다"],[1,"授ける","さずける","수여하다, 전수하다"],[1,"化ける","ばける","둔갑하다"],[1,"設ける","もうける","만들다"],[1,"掛ける","かける","걸다"],[1,"漬ける","つける","절이다, 담그다"],[1,"掲げる","かかげる","내걸다, 높이 들다"],[1,"告げる","つげる","알리다, 고하다"],[1,"遂げる","とげる","이루다, 완수하다"],[1,"揚げる","あげる","올리다, 튀기다"]];
 const lesson12Data=[[1,"～だけ","だけ","~뿐"],[1,"舞台","ぶたい","무대, 극"],[1,"最大","さいだい","최대"],[1,"役","やく","역, 역할"],[1,"実力","じつりょく","실력"],[1,"辞める","やめる","그만두다"],[1,"衣装","いしょう","의상"],[1,"次から次へと","つぎからつぎへと","차례차례로"],[1,"観客","かんきゃく","관객"],[1,"厳しい","きびしい","혹독하다, 엄격하다"],[1,"タップダンス","たっぷだんす","탭댄스"],[1,"礼儀","れいぎ","예의"],[1,"努力","どりょく","노력"],[1,"劇団","げきだん","극단"],[1,"劇場","げきじょう","극장"],[1,"特徴","とくちょう","특징"],[1,"演じる","えんじる","연기하다"],[1,"容姿","ようし","용모와 자태"],[1,"主役","しゅやく","주역"],[1,"豪華な","ごうかな","호화로운"],[1,"巨大な","きょだいな","거대한"],[1,"驚く","おどろく","놀라다"],[1,"声楽","せいがく","성악"],[1,"演劇","えんげき","연극"],[1,"マナー","まなあ","매너, 예의"],[1,"感動する","かんどうする","감동하다"],[1,"歴史","れきし","역사"],[1,"ほとんど","ほとんど","대부분"],[1,"団員","だんいん","단원"],[1,"特に","とくに","특히"],[1,"スター性","すたあせい","스타성"],[1,"華やかな","はなやかな","화려한"],[1,"装置","そうち","장치"],[1,"現れる","あらわれる","나타나다"],[1,"仕組み","しくみ","구조, 장치, 시스템"],[1,"バレエ","ばれえ","발레"],[1,"技術","ぎじゅつ","기술"],[1,"入団する","にゅうだんする","입단하다"],[1,"作り出す","つくりだす","만들어 내다, 생산하다"],[2,"事故","じこ","사고"],[2,"手術","しゅじゅつ","수술"],[2,"生徒","せいと","학생(보통 초, 중, 고 학생)"],[2,"湿度","しつど","습도"],[2,"けがをする","けがをする","다치다, 부상을 입다"],[2,"あきらめる","あきらめる","단념하다"],[2,"賛成する","さんせいする","찬성하다"],[2,"助ける","たすける","구하다, 살리다"],[2,"意見","いけん","의견"],[2,"気温","きおん","기온"],[3,"友人","ゆうじん","친구"],[3,"荷物","にもつ","짐"],[3,"倒れる","たおれる","쓰러지다"],[3,"書類","しょるい","서류"],[3,"失敗","しっぱい","실패, 실수"],[3,"シャワーを浴びる","しゃわあをあびる","샤워를 하다"],[3,"受け取る","うけとる","받다, 수취하다"],[3,"おごる","おごる","한턱내다"],[3,"届ける","とどける","보내다, 전하다"],[3,"大成功","だいせいこう","대성공"],[3,"配達","はいたつ","배달"],[3,"具合","ぐあい","형편, 상태, 몸 상태"],[3,"部下","ぶか","부하"],[3,"中途半端な","ちゅうとはんぱな","어중간한, 어정쩡한"]];
@@ -508,8 +737,9 @@ const n5Items=[{"word":"間","reading":"あいだ","meaning":"사이","sourceDay
 const n3UsageQuestions=[{"q":"彼は何度失敗しても夢を（　）ことはなかった。","options":["諦める","預ける","温める","遊ぶ"],"correct":"諦める","explain":"諦める＝포기하다. 「〜ことはなかった」 앞에는 사전형이 와요.","word":"諦める"},{"q":"急いでいたので、駅に荷物を（　）ことにした。","options":["預ける","諦める","遊ぶ","温める"],"correct":"預ける","explain":"荷物を預ける＝짐을 맡기다.","word":"預ける"}];
 const n4UsageQuestions=[{"q":"友達が駅の前に（　）。","options":["集まる","集める","洗う","帰る"],"correct":"集まる","explain":"集まる는 사람이 모이다, 集める는 모으다.","word":"集まる"},{"q":"古い写真を一つの箱に（　）。","options":["集める","集まる","洗う","開ける"],"correct":"集める","explain":"集める＝여러 개를 모으다.","word":"集める"},{"q":"教室の窓を（　）と、涼しい風が入ってきた。","options":["開ける","集める","歩く","洗う"],"correct":"開ける","explain":"窓を開ける＝창문을 열다.","word":"開ける"},{"q":"夏休みは海で（　）つもりだ。","options":["泳ぐ","集まる","開ける","洗う"],"correct":"泳ぐ","explain":"泳ぐ＝헤엄치다.","word":"泳ぐ"}];
 const n5UsageQuestions=[{"q":"明日の朝、友だちに（　）。","options":["会う","上げる","行く","書く"],"correct":"会う","explain":"人に会う＝사람을 만나다.","word":"会う"},{"q":"毎朝七時に学校へ（　）。","options":["行く","会う","上げる","言う"],"correct":"行く","explain":"学校へ行く＝학교에 가다.","word":"行く"},{"q":"部屋が暗いので、電気を（　）。","options":["つける","会う","上げる","言う"],"correct":"つける","explain":"電気をつける＝불을 켜다.","word":"つける"},{"q":"新しい本を（　）。","options":["買う","会う","行く","上げる"],"correct":"買う","explain":"本を買う＝책을 사다.","word":"買う"}];
-'use strict';
+const examWords=[[1, "夜間", "やかん", "야간"], [1, "瞬間", "しゅんかん", "순간"], [1, "人間", "にんげん", "인간"], [1, "世間", "せけん", "세상"], [1, "この間", "このあいだ", "일전에"], [1, "間柄", "あいだがら", "사이"], [1, "束の間", "つかのま", "순식간"], [1, "居間", "いま", "거실"], [1, "利口な", "りこうな", "영리한"], [1, "人口", "じんこう", "인구"], [1, "口調", "くちょう", "말투"], [1, "異口同音", "いくどうおん", "이구동성"], [1, "無口な", "むくちな", "말이 없는"], [1, "早口", "はやくち", "말이 빠름"], [1, "発言", "はつげん", "발언"], [1, "方言", "ほうげん", "사투리"], [1, "伝言", "でんごん", "전언"], [1, "無言", "むごん", "무언"], [1, "言い訳", "いいわけ", "변명"], [1, "言い付け", "いいつけ", "고자질, 명령"], [1, "一言言う", "ひとこという", "한마디하다"], [1, "独り言", "ひとりごと", "혼잣말"], [1, "相談に乗る", "そうだんにのる", "상담에 응하다"], [1, "相違", "そうい", "상이"], [1, "相互", "そうご", "상호"], [1, "真相", "しんそう", "진상"], [1, "首相", "しゅしょう", "수상"], [1, "外相", "がいしょう", "외상"], [1, "相性", "あいしょう", "궁합"], [1, "相変わらず", "あいかわらず", "변함없이"], [1, "省略する", "しょうりゃくする", "생략하다"], [1, "省エネ", "しょうエネ", "에너지 절약"], [1, "外務省", "がいむしょう", "외무성"], [1, "反省する", "はんせいする", "반성하다"], [1, "帰省", "きせい", "귀성"], [1, "無駄を省く", "むだをはぶく", "낭비를 없애다"], [1, "手間を省く", "てまをはぶく", "수고를 덜다"], [1, "自らを省みる", "みずからをかえりみる", "스스로를 돌아보다"], [1, "極端な例", "きょくたんなれい", "극단적인 예"], [1, "先端技術", "せんたんぎじゅつ", "첨단기술"], [1, "道の端を歩く", "みちのはしをあるく", "길 가장자리를 걷다"], [1, "言葉の端々に", "ことばのはしばしに", "말의 구석구석에"], [1, "道端の草を摘む", "みちばたのくさをつむ", "길가의 풀을 뜯다"], [1, "井戸端会議", "いどばたかいぎ", "이웃들의 수다, 잡담"], [1, "中途半端な行動", "ちゅうとはんぱなこうどう", "어중간한 행동"], [1, "端数を切り捨てる", "はすうをきりすてる", "끝수를 버리다"], [2, "弟子", "でし", "제자"], [2, "情緒", "じょうちょ", "정서"], [2, "仮病", "けびょう", "꾀병"], [2, "天然", "てんねん", "천연"], [2, "封建", "ほうけん", "봉건"], [2, "支度", "したく", "준비"], [2, "留守", "るす", "부재"], [2, "天井", "てんじょう", "천장"], [2, "面目", "めんぼく", "면목"], [2, "河川", "かせん", "하천"], [2, "布団", "ふとん", "이불"], [2, "師匠", "ししょう", "스승"], [2, "情緒豊かな町並み", "じょうちょゆたかなまちなみ", "정취가 풍부한 거리"], [2, "仮病を使う", "けびょうをつかう", "꾀병을 부리다"], [2, "天然記念物", "てんねんきねんぶつ", "천연기념물"], [2, "天然色", "てんねんしょく", "천연색"], [2, "封建制度", "ほうけんせいど", "봉건제도"], [2, "旅支度", "たびじたく", "여행 준비"], [2, "身支度", "みじたく", "몸단장, 외출 준비"], [2, "留守番電話", "るすばんでんわ", "자동응답 전화"], [2, "床", "ゆか", "마루, 바닥"], [2, "面目ない", "めんぼくない", "면목없다"], [2, "座布団", "ざぶとん", "방석"], [3, "頭文字", "かしらもじ", "머리글자"], [3, "浜辺", "はまべ", "해변"], [3, "雨具", "あまぐ", "비옷, 우산 등 우천용품"], [3, "手際", "てぎわ", "솜씨"], [3, "家主", "やぬし", "집주인"], [3, "城跡", "しろあと", "성터"], [3, "問屋", "とんや", "도매상"], [3, "小川", "おがわ", "작은 강, 시냇물"], [3, "小銭", "こぜに", "잔돈"], [3, "本音", "ほんね", "본심, 속마음"], [3, "音色", "ねいろ", "음색"], [4, "行方", "ゆくえ", "행방, 방향"], [4, "田舎", "いなか", "시골, 고향"], [4, "景色", "けしき", "경치"], [4, "差し支える", "さしつかえる", "지장이 있다"], [4, "微笑む", "ほほえむ", "미소 짓다"], [4, "笑顔", "えがお", "웃는 얼굴"], [4, "白髪", "しらが", "흰머리, 새치"], [4, "風邪", "かぜ", "감기"], [4, "博士", "はかせ（はくし）", "박사"], [4, "迷子", "まいご", "미아"], [4, "玄人", "くろうと", "전문가"], [4, "素人", "しろうと", "비전문가, 아마추어"], [4, "仲人", "なこうど", "중매인"], [4, "小豆", "あずき", "팥"], [4, "相撲", "すもう", "스모"], [4, "裸足", "はだし", "맨발"], [4, "下駄", "げた", "나막신"], [4, "草履", "ぞうり", "일본식 짚신, 조리"], [5, "興味", "きょうみ", "흥미"], [5, "余興", "よきょう", "여흥"], [5, "興奮", "こうふん", "흥분"], [5, "復興", "ふっこう", "부흥"], [5, "一律", "いちりつ", "일률"], [5, "一概に", "いちがいに", "일률적으로, 싸잡아"], [5, "統一", "とういつ", "통일"], [5, "同一の", "どういつの", "동일한"], [5, "岩石", "がんせき", "암석"], [5, "化石", "かせき", "화석"], [5, "磁石", "じしゃく", "자석, 나침반"], [5, "実施", "じっし", "실시"], [5, "施設", "しせつ", "시설"], [5, "施工", "せこう", "시공"], [5, "施術", "せじゅつ", "시술"], [5, "酸素", "さんそ", "산소"], [5, "素材", "そざい", "소재"], [5, "素直な", "すなおな", "솔직한, 순순한"], [5, "素敵な", "すてきな", "멋진"], [5, "無視", "むし", "무시"], [5, "無念な", "むねんな", "원통한, 분한"], [5, "無事", "ぶじ", "무사"], [5, "無難な", "ぶなんな", "무난한"], [6, "大家", "おおや", "집주인"], [6, "大家", "たいか", "대가"], [6, "上手", "じょうず", "능숙함"], [6, "上手", "かみて", "윗자리, 상류 쪽"], [6, "上手", "うわて", "한 수 위, 우세함"], [6, "下手", "へた", "서툼"], [6, "下手", "しもて", "아래쪽, 하류 쪽"], [6, "下手", "したで / したて", "아래쪽, 낮은 위치"], [6, "目下", "めした", "아랫사람"], [6, "目下", "もっか", "현재, 당장"], [6, "品", "しな", "물건"], [6, "品", "ひん", "품위"], [6, "角", "かく", "각, 각도"], [6, "角", "かど", "모서리"], [6, "角", "つの", "뿔"], [6, "分別", "ふんべつ", "분별, 판단력"], [6, "分別", "ぶんべつ", "분류, 구분"], [6, "札", "さつ", "지폐"], [6, "札", "ふだ", "명찰, 표찰"], [6, "生物", "せいぶつ", "생물"], [6, "生物", "なまもの", "날것, 신선식품"], [6, "色紙", "しきし", "네모난 두꺼운 사인용 종이"], [6, "色紙", "いろがみ", "색종이"], [6, "今日", "きょう", "오늘"], [6, "今日", "こんにち", "오늘날"], [6, "紅葉", "もみじ", "단풍, 단풍나무"], [6, "紅葉", "こうよう", "단풍이 듦"]];
 const courseDefs={
+ finalExam:{name:"한자 기말고사",data:examWords,fav:"kanjiFinalFavorites"},
  n3:{name:'JLPT N3 · 교재 기반 621개',data:n3Items.map(x=>[x.day,x.word,x.reading,x.meaning]),items:n3Items,questions:n3UsageQuestions,fav:'kanjiFavorites_jlpt_n3'},
  n4:{name:'JLPT N4 · 교재 기반 448개',data:n4Items.map(x=>[x.day,x.word,x.reading,x.meaning]),items:n4Items,questions:n4UsageQuestions,fav:'kanjiFavorites_jlpt_n4'},
  n5:{name:'JLPT N5 · 교재 기반 450개',data:n5Items.map(x=>[x.day,x.word,x.reading,x.meaning]),items:n5Items,questions:n5UsageQuestions,fav:'kanjiFavorites_jlpt_n5'},
@@ -553,7 +783,7 @@ const SIMILAR_GROUPS=[
 ["증가·확대","増加","増大","拡大"],
 ["부담·책임","負担","責任"]
 ];
-const categoryLabels={all:"전체",kanji:"한자 단어",adverb:"부사",similar:"유사어",mimetic:"의태어"};
+const categoryLabels={all:"전체",kanji:"한자 단어",adverb:"부사",similar:"유사어",mimetic:"의성어·의태어",weak:"취약 어휘"};
 const similarMapByCourse={};
 function similarMap(course){
  if(similarMapByCourse[course])return similarMapByCourse[course];
@@ -569,6 +799,7 @@ function similarMap(course){
 function categoryMatch(d,category,course=active){
  if(category==='all')return true;
  const word=d[1];
+ if(category==='weak')return !!jlptWeak[jlptWordId(d)];
  if(category==='kanji')return /[\u3400-\u9fff々]/u.test(word);
  if(category==='adverb')return ADVERB_WORDS.has(word) || MIMETIC_WORDS.has(word);
  if(category==='mimetic')return MIMETIC_WORDS.has(word);
@@ -592,9 +823,9 @@ function updateCategorySummary(){
 }
 
 const $=s=>document.getElementById(s);
-const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const remove=k=>{try{localStorage.removeItem(k)}catch{}};
+const get=k=>{try{return localStorage.getItem(k)}catch{reportStorageError();return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{reportStorageError()}};
+const remove=k=>{try{localStorage.removeItem(k)}catch{reportStorageError()}};
 const load=k=>{try{return JSON.parse(get(k)||'null')}catch{return null}};
 const save=(k,v)=>set(k,JSON.stringify(v));
 const wordKey=x=>x[1]+'|'+x[2];
@@ -602,19 +833,82 @@ const isJLPT=id=>['n1','n2','n3','n4','n5'].includes(id);
 const dayLimit=id=>Math.max(1,Math.ceil((courseDefs[id]?.data?.length||30)/30));
 const days=Object.fromEntries(['n1','n2','n3','n4','n5'].map(id=>[id,Math.max(1,Math.min(dayLimit(id),parseInt(get('kanji'+id.toUpperCase()+'Day')||'1',10)||1))]));
 const shuffle=x=>{for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
-let active=get('kanjiSelectedCourse')||'n2';if(!(active in courseDefs))active='n2';
+let active=get('kanjiSelectedCourse')||'finalExam';if(!Object.prototype.hasOwnProperty.call(courseDefs,active))active='finalExam';
 let activeData=[],state=null,favorites={},tab='study',selectedId=null,quiz=null,quizStats={correct:0,total:0},lastQuizKey='';
 const currentDay=()=>days[active]||0;
-function currentProgressKey(){return isJLPT(active)?`kanjiCycleV6_${active}_d${currentDay()}`:`kanjiCycleV5_${active}`}
-function quizStorageKey(){return 'kanji'+active.toUpperCase()+'Quiz_d'+currentDay()}
-function getSelectedData(){return isJLPT(active)?courseDefs[active].data.slice(0,30*currentDay()):courseDefs[active].data}
+const examPlan = [
+ [1], [2,1], [3,2], [4,3], [5,4], [6,5],
+ [1,3], [2,6], [4,5], [1,6], [2,3,4], [5,6], [1,2,3], [4,5,6]
+];
+const examScopes = new Map();
+examPlan.forEach((units,index)=>{
+ const day=index+1;
+ const review=units.slice(day<=6?1:0).map(n=>n+'일차').join(' + ');
+ const label=day<=6?'신규 '+day+'일차'+(review?' · 복습 '+review:''):'복습 '+review;
+ examScopes.set('plan'+day,{units,label,day});
+});
+for(let unit=1;unit<=6;unit++){
+ examScopes.set('unit'+unit,{units:[unit],label:unit+'일차만 학습'});
+}
+let examScope=get('kanjiFinalScope')||'plan1';
+if(!examScopes.has(examScope))examScope='plan1';
+const jlptRange=id=>get('kanjiJLPTRangeV1_'+id)==='new'?'new':'cumulative';
+const jlptOffset=()=>jlptRange(active)==='new'?(currentDay()-1)*30:0;
+const activeItems=()=>courseDefs[active].items.slice(jlptOffset(),30*currentDay());
+const jlptWeakKey=id=>'kanjiJLPTWeakV1_'+id;
+const jlptWordId=(row)=>JSON.stringify(row);
+let jlptWeak={};
+function recordJlpt(row,correct){
+ if(!isJLPT(active)||!row)return;
+ const key=jlptWeakKey(active),old=load(key);
+ jlptWeak=old&&typeof old==='object'&&!Array.isArray(old)?old:{};
+ const id=jlptWordId(row);
+ if(!correct)jlptWeak[id]=2;
+ else if(jlptWeak[id]>1)jlptWeak[id]--;
+ else delete jlptWeak[id];
+ save(key,jlptWeak);
+}
+for(const [title,prefix] of [['2주 학습 계획','plan'],['일차별 단독 학습','unit']]){
+ const group=document.createElement('optgroup');
+ group.label=title;
+ for(const [key,scope] of examScopes){
+  if(key.startsWith(prefix))group.append(new Option((scope.day?scope.day+'일째 ｜ ':'')+scope.label,key));
+ }
+ $('examScope').append(group);
+}
+$('examScope').onchange=()=>{
+ examScope=$('examScope').value;
+ set('kanjiFinalScope',examScope);
+ setCourse('finalExam',true);
+};
+function updateExamControls(id){
+ const exam=id==='finalExam';
+ $('examPanel').classList.toggle('is-hidden',!exam);
+ $('categoryStrip').classList.toggle('is-hidden',exam);
+ $('basisToggle').classList.toggle('is-hidden',exam);
+ $('basis').classList.toggle('is-hidden',exam||$('basisToggle').getAttribute('aria-expanded')!=='true');
+ if(exam){
+  $('examScope').value=examScope;
+  const scope=examScopes.get(examScope);
+  $('courseMeta').textContent=scope.label+' · '+activeData.length+'개';
+ }
+}
+function currentProgressKey(){if(active==='finalExam')return 'kanjiFinalCycleV1_'+examScope;return isJLPT(active)?`kanjiCycleV6_${active}_d${currentDay()}${jlptRange(active)==='new'?'_new':''}`:`kanjiCycleV5_${active}`}
+function getSelectedData(){
+ if(active==='finalExam')return examScopes.get(examScope).units.flatMap(unit=>examWords.filter(row=>row[0]===unit));
+ return isJLPT(active)?courseDefs[active].data.slice(jlptOffset(),30*currentDay()):courseDefs[active].data}
 function mkState(round=1){let ids=Array.from({length:activeData.length},(_,i)=>i);if($('orderMode').value==='random')shuffle(ids);return {round,pass:1,passTotal:ids.length,queue:ids,failed:[],mastered:[],completed:ids.length===0,awaitingRetry:false,wrongEver:[]}}
 function validState(s){if(!s||!Number.isInteger(s.round)||s.round<1||!Number.isInteger(s.pass)||s.pass<1||!Number.isInteger(s.passTotal)||s.passTotal<0||!Array.isArray(s.queue)||!Array.isArray(s.failed)||!Array.isArray(s.mastered)||typeof s.completed!=='boolean')return false;const all=[...s.queue,...s.failed,...s.mastered];return all.length===activeData.length&&new Set(all).size===activeData.length&&all.every(n=>Number.isInteger(n)&&n>=0&&n<activeData.length)}
 function store(){save(currentProgressKey(),state)}
 function populateDays(){const sel=$('dayPicker');sel.replaceChildren();if(!isJLPT(active))return;const max=dayLimit(active),total=courseDefs[active].data.length;for(let i=1;i<=max;i++){const opt=document.createElement('option');opt.value=String(i);opt.textContent=`${i}일차 · 누적 ${Math.min(i*30,total)}개`;sel.appendChild(opt)}sel.value=String(currentDay());$('dayPrev').disabled=currentDay()===1;$('dayNext').disabled=currentDay()===max}
-function setCourse(id,keepTab=false){if(!(id in courseDefs))return;const oldTab=tab;active=id;set('kanjiSelectedCourse',id);activeData=getSelectedData();category=get('kanjiCategory_'+id)||'all';favorites=load(courseDefs[id].fav)||{};const saved=load(currentProgressKey());state=validState(saved)?saved:mkState();if(!Array.isArray(state.wrongEver))state.wrongEver=[];if(typeof state.awaitingRetry!=='boolean')state.awaitingRetry=!state.queue.length&&state.failed.length>0;store();$('coursePicker').value=id;$('dayControl').classList.toggle('is-hidden',!isJLPT(id));document.querySelector('.select-row').classList.toggle('only-course',!isJLPT(id));$('quizType').value='reading';$('mode').value='all';tab='study';populateDays();$('courseMeta').textContent=isJLPT(id)?`신규 ${Math.min(30,courseDefs[id].data.length-(currentDay()-1)*30)}개 · 누적 ${activeData.length}개 · ${dayLimit(id)}일 과정`:`${activeData.length}개 단어 · 개인별 회독 저장`;
- const qBtn=document.querySelector('[data-tab="quiz"]');qBtn.classList.toggle('hidden',!isJLPT(id));showTab(keepTab?oldTab:'study');document.querySelectorAll('[data-category]').forEach(b=>{const yes=b.dataset.category===category;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes))});updateCategorySummary();render()}
-function showTab(which){if(which==='quiz'&&!isJLPT(active))which='study';tab=which;for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('current',b.dataset.tab===which);$('studySection').classList.toggle('is-hidden',which!=='study');$('quizSection').classList.toggle('is-hidden',which!=='quiz');$('catalogSection').classList.toggle('is-hidden',which!=='catalog');$('readingSection').classList.toggle('is-hidden',which!=='reading');$('keigoSection').classList.toggle('is-hidden',which!=='keigo');document.querySelector('.toolbar').classList.toggle('is-hidden',which==='reading'||which==='keigo');if(which==='quiz')loadQuiz();if(which==='catalog')renderCatalog();if(which==='reading')renderReading();if(which==='keigo')kgRender()}
+function setCourse(id,keepTab=false,remember=true){if(!Object.prototype.hasOwnProperty.call(courseDefs,id))return;const oldTab=tab;active=id;if(remember)set('kanjiSelectedCourse',id);jlptWeak=load(jlptWeakKey(id))||{};activeData=getSelectedData();category=get('kanjiCategory_'+id)||'all';favorites=load(courseDefs[id].fav)||{};const saved=load(currentProgressKey());state=validState(saved)?saved:mkState();if(!Array.isArray(state.wrongEver))state.wrongEver=[];if(typeof state.awaitingRetry!=='boolean')state.awaitingRetry=!state.queue.length&&state.failed.length>0;$('coursePicker').value=id;$('jlptRangeControl').classList.toggle('is-hidden',!isJLPT(id));$('jlptRange').value=jlptRange(id);$('dayControl').classList.toggle('is-hidden',!isJLPT(id));document.querySelector('.select-row').classList.toggle('only-course',!isJLPT(id));$('quizType').value='reading';$('mode').value='all';tab='study';populateDays();$('courseMeta').textContent=isJLPT(id)?`신규 ${Math.min(30,courseDefs[id].data.length-(currentDay()-1)*30)}개 · 현재 범위 ${activeData.length}개 · ${dayLimit(id)}일 과정`:`${activeData.length}개 단어 · 개인별 회독 저장`;
+ updateExamControls(id);
+ const qBtn=document.querySelector('[data-tab="quiz"]');qBtn.classList.toggle('is-hidden',!isJLPT(id));showTab(keepTab?oldTab:id==='finalExam'?'exam':'study');document.querySelectorAll('[data-category]').forEach(b=>{const yes=b.dataset.category===category;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes))});updateCategorySummary();render()}
+function showTab(which){if(which==='quiz'&&!isJLPT(active))which='study';tab=which;if(which!=='exam')delete document.body.dataset.examPractice;for(const b of document.querySelectorAll('[data-tab]')){
+ const current=b.dataset.tab===which;
+ b.classList.toggle('current',current);
+ if(current)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+ }$('examStudySection').classList.toggle('is-hidden',which!=='exam');$('studySection').classList.toggle('is-hidden',which!=='study');$('quizSection').classList.toggle('is-hidden',which!=='quiz');$('catalogSection').classList.toggle('is-hidden',which!=='catalog');$('readingSection').classList.toggle('is-hidden',which!=='reading');$('keigoSection').classList.toggle('is-hidden',which!=='keigo');document.querySelector('.toolbar').classList.toggle('is-hidden',which==='reading'||which==='keigo'||which==='exam');if(which==='exam')finalStudy.open();if(which==='study')render();if(which==='quiz')loadQuiz();if(which==='catalog')renderCatalog();if(which==='reading')renderReading();if(which==='keigo')kgRender()}
 function shownId(){const q=state.queue,mode=$('mode').value;const available=q.filter(i=>categoryMatch(activeData[i],category));if(mode==='favorite')return available.find(i=>favorites[wordKey(activeData[i])]);if(mode==='wrong')return available.find(i=>state.pass>1||state.wrongEver.includes(i));return available[0]}
 function pill(txt,extra=''){const s=document.createElement('span');s.className='tiny-pill '+extra;s.textContent=txt;return s}
 function render(){if(!state)return;const done=state.completed,waiting=!!state.awaitingRetry; $('retryPrompt').classList.toggle('is-hidden',!waiting);$('roundDone').classList.toggle('is-hidden',!done);$('studyContent').classList.toggle('is-hidden',done||waiting);$('progressBar').classList.toggle('is-hidden',done||waiting);$('studyTop').classList.toggle('is-hidden',done||waiting);
@@ -624,24 +918,30 @@ function render(){if(!state)return;const done=state.completed,waiting=!!state.aw
  selectedId=shownId();const d=selectedId===undefined?null:activeData[selectedId];$('reading').classList.add('concealed');$('meaning').classList.add('concealed');$('showReading').textContent='후리가나 보기';$('showMeaning').textContent='한국어 뜻 보기';$('tipBox').classList.add('is-hidden');$('tipToggle').setAttribute('aria-expanded','false');$('tipToggle').firstElementChild.textContent='＋ JLPT 학습 포인트';
  $('word').className='headword';$('cardMeta').replaceChildren();$('tipWrap').classList.toggle('is-hidden',!isJLPT(active)||!d);
  if(!d){$('reading').textContent='';$('meaning').textContent='';$('word').textContent=$('mode').value==='favorite'?'남은 즐겨찾기 단어가 없어요.':$('mode').value==='wrong'?'현재 다시 볼 단어가 없어요.':category!=='all'?categoryLabels[category]+'에서 남은 단어가 없어요.':'남은 단어가 없어요.';$('word').classList.add('verylong');}
- else{$('word').textContent=d[1];$('reading').textContent=d[2];$('meaning').textContent=d[3];if(d[1].length>=13)$('word').classList.add('verylong');else if(d[1].length>=8)$('word').classList.add('long');if(category!=='all')$('cardMeta').append(pill(categoryLabels[category]));if(isJLPT(active)){const item=courseDefs[active].items[selectedId],tier=item.tier||'학습';$('cardMeta').append(pill(`${item.day}일차`),pill(`${tier} 어휘`,tier==='우선'?'accent':tier==='확장'||tier==='보충'?'mild':''));const ts=item.types||[];if(ts[0])$('cardMeta').append(pill(ts[0]))}}
+ else{$('word').textContent=d[1];$('reading').textContent=d[2];$('meaning').textContent=d[3];if(d[1].length>=13)$('word').classList.add('verylong');else if(d[1].length>=8)$('word').classList.add('long');if(active==='finalExam'){
+ const scope=examScopes.get(examScope);
+ const role=scope.day?(scope.day===d[0]?'신규 · ':'복습 · '):'';
+ $('cardMeta').append(pill(role+d[0]+'일차'));
+ if(examWords.some(row=>row[1]===d[1]&&row[2]!==d[2]))$('cardMeta').append(pill('뜻 힌트 · '+d[3],'accent'));
+ }if(category!=='all')$('cardMeta').append(pill(categoryLabels[category]));if(isJLPT(active)){const item=courseDefs[active].items[selectedId+jlptOffset()],tier=item.tier||'학습';$('cardMeta').append(pill(`${item.day}일차`),pill(`${tier} 어휘`,tier==='우선'?'accent':tier==='확장'||tier==='보충'?'mild':''));const ts=item.types||[];if(ts[0])$('cardMeta').append(pill(ts[0]))}}
  const isStar=d&&!!favorites[wordKey(d)];$('star').classList.toggle('active',!!isStar);$('star').setAttribute('aria-pressed',String(!!isStar));$('star').setAttribute('aria-label',isStar?'즐겨찾기 해제':'즐겨찾기 추가');for(const id of ['showReading','showMeaning','wrong','known','star','tipToggle'])$(id).disabled=!d;
  $('score').innerHTML='외움 <strong>'+state.mastered.length+'/'+activeData.length+'</strong>';$('fill').style.width=(activeData.length?state.mastered.length/activeData.length*100:0)+'%';
 }
-function mark(yes){const i=shownId();if(i===undefined||state.completed||state.awaitingRetry)return;const k=state.queue.indexOf(i);if(k<0)return;state.queue.splice(k,1);if(yes)state.mastered.push(i);else{state.failed.push(i);if(!state.wrongEver.includes(i))state.wrongEver.push(i)}if(!state.queue.length){if(state.failed.length)state.awaitingRetry=true;else if(state.mastered.length===activeData.length)state.completed=true}store();render()}
-function tipDetails(){const id=shownId();if(!isJLPT(active)||id===undefined)return;const x=courseDefs[active].items[id];const box=$('tipBox');box.replaceChildren();function p(label,txt,cls){if(!txt)return;const ele=document.createElement('p');if(cls)ele.className=cls;const b=document.createElement('b');b.textContent=label;ele.append(b,document.createTextNode(txt));box.append(ele)}p('시험 연결 · ',(x.types||['한자읽기','문맥']).join(' / '));const pairs=similarMap(active).get(x.word)||[];if(pairs.length)p('유사어 비교 · ',pairs.map(g=>g.label+' : '+g.others.join(' / ')).join(' · '));p('학습 가치 · ',x.rationale||'한자 읽기와 문맥 속의 의미를 함께 확인해요.');if(x.example){p('예문 · ',x.example,'sentence');p('해석 · ',x.translation,'trans');p('같이 익히기 · ',x.collocation);p('구별 포인트 · ',x.note)}else p('연습 방법 · ','뜻을 확인한 뒤 이 단어가 자연스럽게 쓰이는 문장을 떠올려 보세요.');p('출처 구분 · ',['n3','n4','n5'].includes(active)?`사용자 제공 한끝 ${active.toUpperCase()} 단어연습장을 참고해 정리. 공식 기출 확인이 아니며 일부 OCR 전사 교차검토가 필요할 수 있음.`:active==='n2'?'제공한 N2 교재의 단어 목록을 참고해 독자적으로 학습용 풀이를 정리함. 공식 기출 확인이 아님.':x.book?'N1 교재 표기 대조 후보. 공식 기출로 확인된 것은 아님.':'자체 선별 N1 어휘. 공식 기출 확인은 아님.')}
+function mark(yes){const i=shownId();if(i===undefined||state.completed||state.awaitingRetry)return;const k=state.queue.indexOf(i);if(k<0)return;recordJlpt(activeData[i],yes);state.queue.splice(k,1);if(yes)state.mastered.push(i);else{state.failed.push(i);if(!state.wrongEver.includes(i))state.wrongEver.push(i)}if(!state.queue.length){if(state.failed.length)state.awaitingRetry=true;else if(state.mastered.length===activeData.length)state.completed=true}store();render()}
+function tipDetails(){const id=shownId();if(!isJLPT(active)||id===undefined)return;const x=courseDefs[active].items[id+jlptOffset()];const box=$('tipBox');box.replaceChildren();function p(label,txt,cls){if(!txt)return;const ele=document.createElement('p');if(cls)ele.className=cls;const b=document.createElement('b');b.textContent=label;ele.append(b,document.createTextNode(txt));box.append(ele)}p('시험 연결 · ',(x.types||['한자읽기','문맥']).join(' / '));const pairs=similarMap(active).get(x.word)||[];if(pairs.length)p('유사어 비교 · ',pairs.map(g=>g.label+' : '+g.others.join(' / ')).join(' · '));p('학습 가치 · ',x.rationale||'한자 읽기와 문맥 속의 의미를 함께 확인해요.');if(x.example){p('예문 · ',x.example,'sentence');p('해석 · ',x.translation,'trans');p('같이 익히기 · ',x.collocation);p('구별 포인트 · ',x.note)}else p('연습 방법 · ','뜻을 확인한 뒤 이 단어가 자연스럽게 쓰이는 문장을 떠올려 보세요.');p('출처 구분 · ',['n3','n4','n5'].includes(active)?`사용자 제공 한끝 ${active.toUpperCase()} 단어연습장을 참고해 정리. 공식 기출 확인이 아니며 일부 OCR 전사 교차검토가 필요할 수 있음.`:active==='n2'?'제공한 N2 교재의 단어 목록을 참고해 독자적으로 학습용 풀이를 정리함. 공식 기출 확인이 아님.':x.book?'N1 교재 표기 대조 후보. 공식 기출로 확인된 것은 아님.':'자체 선별 N1 어휘. 공식 기출 확인은 아님.')}
 function renderCatalog(){const q=$('catalogSearch').value.trim().toLocaleLowerCase(),box=$('catalogItems');box.replaceChildren();let found=0;activeData.forEach((d,i)=>{if(!categoryMatch(d,category))return;if(q&&![d[1],d[2],d[3]].some(v=>v.toLocaleLowerCase().includes(q)))return;found++;const el=document.createElement('div');el.className='list-row';const index=document.createElement('span');index.className='list-number';index.textContent=String(i+1).padStart(3,'0');const word=document.createElement('div');word.className='list-word';word.textContent=d[1];const reading=document.createElement('div');reading.className='list-reading';reading.textContent=d[2];const wrap=document.createElement('div');wrap.append(word,reading);if(category==='similar'){const groups=similarMap(active).get(d[1])||[];if(groups.length){const hint=document.createElement('div');hint.className='similar-hint';hint.textContent='↔ '+groups.flatMap(g=>g.others).filter((v,i,a)=>a.indexOf(v)===i).join(' · ');wrap.append(hint)}}const meaning=document.createElement('div');meaning.className='list-meaning';meaning.textContent=d[3];el.append(index,wrap,meaning);box.append(el)});$('catalogCount').textContent=found+'개 표시';if(!found){const d=document.createElement('div');d.className='list-empty';d.textContent='해당 단어가 없어요.';box.append(d)}}
-function quizStore(){return 'kanji'+active.toUpperCase()+'Quiz_d'+currentDay()}
+function quizStore(){return 'kanji'+active.toUpperCase()+'Quiz_d'+currentDay()+(jlptRange(active)==='new'?'_new':'')}
 function loadQuiz(){quizStats=load(quizStore())||{correct:0,total:0};if(!Number.isInteger(quizStats.correct)||!Number.isInteger(quizStats.total))quizStats={correct:0,total:0};$('quizScore').textContent=`${quizStats.correct} / ${quizStats.total}`;newQuestion()}
 function lev(a,b){const p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let old=p[0];p[0]=i;for(let j=1;j<=b.length;j++){const tmp=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,old+(a[i-1]===b[j-1]?0:1));old=tmp}}return p[b.length]}
-function newQuestion(){if(!isJLPT(active))return;const mode=$('quizType').value,items=courseDefs[active].items.slice(0,currentDay()*30).filter(x=>categoryMatch([x.day,x.word,x.reading,x.meaning],category)),full=courseDefs[active].items;let choices=[],right='',prompt='',explain='',label='',ident='';if(!items.length){$('quizBadge').textContent=categoryLabels[category]+' · 단어 없음';$('quizPrompt').textContent='현재 일차에 해당 분류의 단어가 없어요. 다른 분류나 일차를 골라 주세요.';$('quizChoices').replaceChildren();$('quizFeedback').classList.add('is-hidden');$('nextQuestion').classList.add('is-hidden');quiz=null;return;}
- if(mode==='usage'){const possible=courseDefs[active].questions.filter(q=>items.some(it=>it.word===q.word));if(!possible.length){$('quizPrompt').textContent='이 일차의 문맥 문제를 준비하는 중이에요. 먼저 다른 유형을 풀어 봐요.';$('quizChoices').replaceChildren();$('quizFeedback').classList.add('is-hidden');$('nextQuestion').classList.add('is-hidden');quiz=null;return}const available=possible.filter(x=>x.q!==lastQuizKey);const q=(available.length?available:possible)[Math.floor(Math.random()*(available.length||possible.length))];ident=q.q;prompt=q.q;right=q.correct;choices=shuffle([...q.options]);explain=q.explain;label='문맥 · 용법 · 자체 제작';}
- else{const pool=mode==='reading'?items.filter(x=>/[一-龯々〆ヶ]/.test(x.word)):items;const item=pool[Math.floor(Math.random()*pool.length)];if(!item){$('quizBadge').textContent='한자 읽기 · 해당 단어 없음';$('quizPrompt').textContent='선택한 분류에 한자 읽기 문제가 없어요. 뜻 고르기를 선택하거나 다른 분류를 골라 주세요.';$('quizChoices').replaceChildren();$('quizFeedback').classList.add('is-hidden');$('nextQuestion').classList.add('is-hidden');quiz=null;return;}ident=item.word+'|'+mode;right=mode==='reading'?item.reading:item.meaning;prompt=mode==='reading'?`「${item.word}」의 올바른 읽기는?`:`「${item.word}」의 올바른 뜻은?`;const candidates=full.filter(x=>x.word!==item.word&&(mode==='reading'?x.reading!==right:x.meaning!==right));if(mode==='reading')candidates.sort((a,b)=>lev(right,a.reading)-lev(right,b.reading));else shuffle(candidates);
+function newQuestion(){if(!isJLPT(active))return;const mode=$('quizType').value,items=activeItems().filter(x=>categoryMatch([x.day,x.word,x.reading,x.meaning],category)),full=courseDefs[active].items;let choices=[],right='',prompt='',explain='',label='',ident='',targetWord=null;if(!items.length){$('quizBadge').textContent=categoryLabels[category]+' · 단어 없음';$('quizPrompt').textContent='현재 일차에 해당 분류의 단어가 없어요. 다른 분류나 일차를 골라 주세요.';$('quizChoices').replaceChildren();$('quizFeedback').classList.add('is-hidden');$('nextQuestion').classList.add('is-hidden');quiz=null;return;}
+ if(mode==='usage'){const possible=courseDefs[active].questions.filter(q=>items.some(it=>it.word===q.word));if(!possible.length){$('quizPrompt').textContent='이 일차의 문맥 문제를 준비하는 중이에요. 먼저 다른 유형을 풀어 봐요.';$('quizChoices').replaceChildren();$('quizFeedback').classList.add('is-hidden');$('nextQuestion').classList.add('is-hidden');quiz=null;return}const available=possible.filter(x=>x.q!==lastQuizKey);const q=(available.length?available:possible)[Math.floor(Math.random()*(available.length||possible.length))];ident=q.q;targetWord=items.find(item=>item.word===q.word);prompt=q.q;right=q.correct;choices=shuffle([...q.options]);explain=q.explain;label='문맥 · 용법 · 자체 제작';}
+ else{const pool=mode==='reading'?items.filter(x=>/[一-龯々〆ヶ]/.test(x.word)):items;const item=pool[Math.floor(Math.random()*pool.length)];if(!item){$('quizBadge').textContent='한자 읽기 · 해당 단어 없음';$('quizPrompt').textContent='선택한 분류에 한자 읽기 문제가 없어요. 뜻 고르기를 선택하거나 다른 분류를 골라 주세요.';$('quizChoices').replaceChildren();$('quizFeedback').classList.add('is-hidden');$('nextQuestion').classList.add('is-hidden');quiz=null;return;}ident=item.word+'|'+mode;targetWord=item;right=mode==='reading'?item.reading:item.meaning;prompt=mode==='reading'?`「${item.word}」의 올바른 읽기는?`:`「${item.word}」의 올바른 뜻은?`;const candidates=full.filter(x=>x.word!==item.word&&(mode==='reading'?x.reading!==right:x.meaning!==right));if(mode==='reading')candidates.sort((a,b)=>lev(right,a.reading)-lev(right,b.reading));else shuffle(candidates);
  const choices2=[];for(const c of candidates.slice(0,mode==='reading'?70:candidates.length)){const val=mode==='reading'?c.reading:c.meaning;if(val&&!choices2.includes(val))choices2.push(val);if(choices2.length>=8)break}choices=shuffle([right,...shuffle(choices2).slice(0,3)]);explain=`${item.word}（${item.reading}）: ${item.meaning}`;label=mode==='reading'?'한자 읽기 · 자동 생성':'단어 의미 · 자동 생성'}
- lastQuizKey=ident;quiz={right,prompt,choices,explain,answered:false};$('quizBadge').textContent=label;$('quizPrompt').textContent=prompt;$('quizFeedback').classList.add('is-hidden');$('nextQuestion').classList.add('is-hidden');const box=$('quizChoices');box.replaceChildren();choices.forEach(opt=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=opt;b.onclick=()=>answer(opt);box.append(b)})}
-function answer(v){if(!quiz||quiz.answered)return;quiz.answered=true;const yes=v===quiz.right;quizStats.total++;if(yes)quizStats.correct++;save(quizStore(),quizStats);$('quizScore').textContent=`${quizStats.correct} / ${quizStats.total}`;for(const b of $('quizChoices').children){b.disabled=true;if(b.textContent===quiz.right)b.classList.add('correct');if(b.textContent===v&&!yes)b.classList.add('wrong')}const f=$('quizFeedback');f.classList.remove('is-hidden');f.textContent=yes?'정답! ✓ '+quiz.explain:'다시 확인해 봐요. 정답: '+quiz.right+' · '+quiz.explain;$('nextQuestion').classList.remove('is-hidden')}
+ lastQuizKey=ident;quiz={right,prompt,choices,explain,targetWord,answered:false};$('quizBadge').textContent=label;$('quizPrompt').textContent=prompt;$('quizFeedback').classList.add('is-hidden');$('nextQuestion').classList.add('is-hidden');const box=$('quizChoices');box.replaceChildren();choices.forEach(opt=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=opt;b.onclick=()=>answer(opt);box.append(b)})}
+function answer(v){if(!quiz||quiz.answered)return;quiz.answered=true;const yes=v===quiz.right;const item=quiz.targetWord;if(item)recordJlpt([item.day,item.word,item.reading,item.meaning],yes);updateCategorySummary();quizStats.total++;if(yes)quizStats.correct++;save(quizStore(),quizStats);$('quizScore').textContent=`${quizStats.correct} / ${quizStats.total}`;for(const b of $('quizChoices').children){b.disabled=true;if(b.textContent===quiz.right)b.classList.add('correct');if(b.textContent===v&&!yes)b.classList.add('wrong')}const f=$('quizFeedback');f.classList.remove('is-hidden');f.textContent=yes?'정답! ✓ '+quiz.explain:'다시 확인해 봐요. 정답: '+quiz.right+' · '+quiz.explain;$('nextQuestion').classList.remove('is-hidden')}
 // Events.
 $('coursePicker').onchange=()=>setCourse($('coursePicker').value);
+$('jlptRange').onchange=()=>{if(isJLPT(active)){set('kanjiJLPTRangeV1_'+active,$('jlptRange').value);setCourse(active,true);}};
 $('dayPicker').onchange=()=>changeDay(+$('dayPicker').value);
 function changeDay(day){if(!isJLPT(active))return;days[active]=Math.max(1,Math.min(dayLimit(active),day));set('kanji'+active.toUpperCase()+'Day',String(days[active]));setCourse(active,true)}
 $('dayPrev').onclick=()=>changeDay(currentDay()-1);$('dayNext').onclick=()=>changeDay(currentDay()+1);
@@ -660,7 +960,7 @@ $('resetProgress').onclick=()=>{const label=isJLPT(active)?courseDefs[active].na
 $('tipToggle').onclick=()=>{const closed=$('tipBox').classList.contains('is-hidden');if(closed)tipDetails();$('tipBox').classList.toggle('is-hidden',!closed);$('tipToggle').setAttribute('aria-expanded',String(closed));$('tipToggle').firstElementChild.textContent=closed?'− JLPT 학습 포인트 접기':'＋ JLPT 학습 포인트'};
 $('quizType').onchange=()=>{lastQuizKey='';newQuestion()};$('nextQuestion').onclick=newQuestion;$('catalogSearch').oninput=renderCatalog;
 $('orderMode').value=get('kanjiOrderMode')==='random'?'random':'ordered';
-setCourse(active);
+
 
 
 const READING_PARAGRAPHS_12=[{"title":"극단 소개","items":[{"jp":"日本には、「宝塚歌劇団」という女性だけの劇団があります。","ko":"일본에는 ‘다카라즈카 가극단’이라는 여성만으로 이루어진 극단이 있습니다.","tip":"「～という」는 ‘~라는’이라는 이름·내용을 설명하고, 「だけ」는 ‘~만’을 뜻해요."},{"jp":"「宝塚」や「ヅカ」とも呼ばれています。","ko":"‘다카라즈카’나 ‘즈카’라고도 불립니다.","tip":"「～とも呼ばれています」는 ‘~라고도 불립니다’라는 수동 표현이에요."},{"jp":"1913年に兵庫県宝塚市で作られてから100年以上続く、歴史がある劇団です。","ko":"1913년에 효고현 다카라즈카시에서 만들어진 뒤 100년 이상 이어져 온 역사가 있는 극단입니다.","tip":"「～てから」는 ‘~한 뒤부터’, 「100年以上続く」는 ‘100년 이상 이어지는’이라는 뜻이에요."},{"jp":"宝塚の舞台を見るためには、兵庫県の宝塚大劇場まで行くしかないと思うかもしれません。","ko":"다카라즈카의 공연을 보기 위해서는 효고현의 다카라즈카 대극장까지 갈 수밖에 없다고 생각할지도 모릅니다.","tip":"「～ためには」 목적, 「～しかない」 ‘~할 수밖에 없다’, 「～かもしれません」 추측."},{"jp":"しかし、東京都にも東京宝塚劇場があり、ほとんどの作品はどちらの劇場でも見られます。","ko":"그러나 도쿄도에도 도쿄 다카라즈카 극장이 있어 대부분의 작품은 어느 쪽 극장에서든 볼 수 있습니다.","tip":"「どちらの～でも」는 ‘어느 쪽 ~에서든’, 「見られます」는 가능 표현이에요."}]},{"title":"여성 단원과 톱스타","items":[{"jp":"宝塚の最大の特徴は、団員がすべて女性だということです。","ko":"다카라즈카의 가장 큰 특징은 단원이 모두 여성이라는 점입니다.","tip":"「～ということ」는 앞의 내용을 명사화해 ‘~라는 것’으로 표현해요."},{"jp":"男性の役を演じる人は「男役」、女性の役を演じる人は「娘役」と呼ばれます。","ko":"남성 역할을 연기하는 사람은 ‘오토코야쿠(남역)’, 여성 역할을 연기하는 사람은 ‘무스메야쿠(여역)’라고 불립니다.","tip":"「役を演じる」는 ‘역할을 연기하다’, 「～と呼ばれる」는 ‘~라고 불리다’예요."},{"jp":"宝塚には、花組、月組、雪組、星組、宙組という五つの組があります。","ko":"다카라즈카에는 하나구미(꽃조), 쓰키구미(달조), 유키구미(눈조), 호시구미(별조), 소라구미(하늘조)라는 다섯 개의 조가 있습니다.","tip":"「～という五つの組」는 ‘~라는 다섯 개의 조’라는 뜻이에요."},{"jp":"各組に団員は約80名いますが、特に有名なのが、各組に一人ずついるトップスターです。","ko":"각 조에는 단원이 약 80명씩 있지만, 특히 유명한 것은 각 조에 한 명씩 있는 톱스타입니다.","tip":"「約80名」는 ‘약 80명’, 「一人ずつ」는 ‘한 명씩’이에요."},{"jp":"人気ばかりでなく、実力、容姿、スター性などを持った男役がトップスターに選ばれます。","ko":"인기뿐만 아니라 실력, 용모, 스타성 등을 갖춘 남역 배우가 톱스타로 선택됩니다.","tip":"「～ばかりでなく」는 ‘~뿐만 아니라’, 「～に選ばれる」는 ‘~로 선택되다’예요."},{"jp":"トップスターは劇団を辞めるまで、その組の舞台の主役を演じ続けるのです。","ko":"톱스타는 극단을 그만둘 때까지 그 조의 무대에서 주역을 계속 연기하는 것입니다.","tip":"「～まで」는 ‘~할 때까지’, 「～続ける」는 동작의 지속을 나타내요."}]},{"title":"무대 연출","items":[{"jp":"宝塚の舞台は、歌やダンスばかりでなく、華やかな衣装や豪華な舞台装置も有名です。","ko":"다카라즈카의 무대는 노래와 춤뿐만 아니라 화려한 의상과 호화로운 무대 장치로도 유명합니다.","tip":"「～ばかりでなく、～も」는 ‘~뿐 아니라 ~도’라는 추가 표현이에요."},{"jp":"舞台の最中に、次から次へと衣装が変わったり、巨大な階段が現れたりと、観客が驚くような仕組みもあります。","ko":"공연 도중에 의상이 잇달아 바뀌거나 거대한 계단이 나타나는 등 관객이 놀랄 만한 장치도 있습니다.","tip":"「次から次へと」는 ‘잇달아’, 「～たり～たり」는 여러 동작의 예시, 「～ような」는 ‘~와 같은’이에요."},{"jp":"どこを見ても夢のような世界です。","ko":"어디를 보아도 꿈과 같은 세계입니다.","tip":"「どこを見ても」는 ‘어디를 보아도’라는 뜻이에요."}]},{"title":"연습과 노력","items":[{"jp":"しかし、舞台が華やかに見えるかわりに、団員たちは厳しい練習をしています。","ko":"그러나 무대가 화려해 보이는 반면 단원들은 혹독한 연습을 하고 있습니다.","tip":"「～かわりに」는 문맥에 따라 ‘~하는 대신에/~하는 반면’이라는 대조를 나타내요."},{"jp":"宝塚の団員になるには、宝塚音楽学校で2年間の教育を受けなくてはなりません。","ko":"다카라즈카의 단원이 되려면 다카라즈카 음악학교에서 2년 동안 교육을 받아야 합니다.","tip":"「～になるには」는 ‘~이 되려면’, 「～なくてはなりません」은 의무를 나타내요."},{"jp":"声楽、バレエ、タップダンス、演劇などの技術ばかりでなく、礼儀やマナーも厳しく教えられます。","ko":"성악, 발레, 탭댄스, 연극 등의 기술뿐 아니라 예의와 매너도 엄격하게 가르침을 받습니다.","tip":"「～ばかりでなく」는 ‘~뿐 아니라’, 「教えられます」는 ‘가르침을 받다’라는 수동 표현이에요."},{"jp":"音楽学校を卒業して入団したあとも、こうした練習と努力を続けることで、観客を感動させる舞台を作り出しているのです。","ko":"음악학교를 졸업하고 극단에 입단한 뒤에도 이러한 연습과 노력을 계속함으로써 관객에게 감동을 주는 무대를 만들어 내고 있는 것입니다.","tip":"「～たあとも」는 ‘~한 뒤에도’, 「～ことで」는 수단·원인, 「感動させる」는 사역, 「作り出す」는 ‘만들어 내다’예요."}]},{"title":"마무리","items":[{"jp":"このように、宝塚は、日本を代表する舞台文化の一つと言えるでしょう。","ko":"이처럼 다카라즈카는 일본을 대표하는 무대 문화 가운데 하나라고 할 수 있을 것입니다.","tip":"「このように」는 ‘이처럼’, 「～の一つ」는 ‘~중 하나’, 「～と言えるでしょう」는 완곡한 판단이에요."}]}];
@@ -680,7 +980,7 @@ const readingKey=()=>readingLesson==='12'?`kanjiReadingProgressV1_${readingMode}
 const readingDraftKey=(index)=>readingLesson==='12'?`kanjiReadingDraftV1_${readingMode}_${readingDir}_${index}`:`kanjiReadingDraftV1_13_${readingMode}_${readingDir}_${index}`;
 function newReadingProgress(round=1){const q=readingItems().map((_,i)=>i);if(readEls('readShuffle').checked)shuffle(q);return {round,pass:1,queue:q,failed:[],mastered:[],completed:false,awaitingRetry:false};}
 function validReadingProgress(v){const n=readingItems().length;if(!v||!Number.isInteger(v.round)||v.round<1||!Number.isInteger(v.pass)||v.pass<1||!Array.isArray(v.queue)||!Array.isArray(v.failed)||!Array.isArray(v.mastered)||typeof v.completed!=='boolean')return false;const arr=[...v.queue,...v.failed,...v.mastered];return arr.length===n&&new Set(arr).size===n&&arr.every(i=>Number.isInteger(i)&&i>=0&&i<n)}
-function loadReadingProgress(){const v=load(readingKey());readingProgress=validReadingProgress(v)?v:newReadingProgress();if(typeof readingProgress.awaitingRetry!=='boolean')readingProgress.awaitingRetry=!readingProgress.queue.length&&readingProgress.failed.length>0;save(readingKey(),readingProgress);readRevealed=false}
+function loadReadingProgress(){const v=load(readingKey());readingProgress=validReadingProgress(v)?v:newReadingProgress();if(typeof readingProgress.awaitingRetry!=='boolean')readingProgress.awaitingRetry=!readingProgress.queue.length&&readingProgress.failed.length>0;readRevealed=false}
 function readCurrentIndex(){return readingProgress.queue[0]}
 function clearReadingAnswer(){readRevealed=false;readEls('readSolution').classList.add('is-hidden');readEls('readError').classList.add('is-hidden');readEls('readReveal').classList.remove('is-hidden')}
 function renderReading(){
@@ -756,7 +1056,7 @@ function kgCards(){
 }
 function kgDefault(round=1){return {round,pass:1,queue:kgCards().map(x=>x.id),failed:[],mastered:[],completed:false,awaitingRetry:false};}
 function kgValid(p){if(!p||!Number.isInteger(p.round)||p.round<1||!Number.isInteger(p.pass)||p.pass<1||!Array.isArray(p.queue)||!Array.isArray(p.failed)||!Array.isArray(p.mastered)||typeof p.completed!=='boolean')return false;const current=new Set(kgCards().map(x=>x.id)),all=[...p.queue,...p.failed,...p.mastered];return all.length===current.size&&new Set(all).size===current.size&&all.every(x=>current.has(x));}
-function kgSave(){if(kgMode!=='quiz')set(kgTypeKey(),kgProgress);}
+function kgSave(){if(kgMode!=='quiz')save(kgTypeKey(),kgProgress);}
 function kgLoad(){kgRevealed=false;if(kgMode==='quiz'){kgQuizStats=load(kgQuizKey())||{correct:0,total:0};if(!Number.isInteger(kgQuizStats.correct)||!Number.isInteger(kgQuizStats.total)||kgQuizStats.correct>kgQuizStats.total)kgQuizStats={correct:0,total:0};return;}const saved=load(kgTypeKey());kgProgress=kgValid(saved)?saved:kgDefault();if(typeof kgProgress.awaitingRetry!=='boolean')kgProgress.awaitingRetry=!kgProgress.queue.length&&kgProgress.failed.length>0;kgSave();}
 function kgTag(name,cls,txt){const el=document.createElement(name);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
 function kgButton(txt,cls,fn){const b=kgTag('button',cls,txt);b.type='button';b.onclick=fn;return b;}
@@ -769,15 +1069,411 @@ function kgGradeControls(box){const row=kgTag('div','keigo-actions');row.append(
 function kgFlash(entry){kgRevealed=false;const box=kgClear();const card=kgTag('div','keigo-flash');card.append(kgTag('div','keigo-kind',`${KG_LABELS[entry.type]} · 보통형을 경어로`),kgTag('div','keigo-base',entry.base),kgTag('div','keigo-hint','어떤 상황에서 쓰는 경어인지 떠올려 보세요.'));box.append(card);box.append(kgButton('경어 표현 · 예문 확인','keigo-btn',()=>{if(kgRevealed)return;kgRevealed=true;card.append(kgAnswer(entry));box.querySelector('.keigo-btn').remove();kgGradeControls(box)}));}
 function kgWrite(entry){kgRevealed=false;const box=kgClear();const msg=kgTag('div','keigo-prompt',`${KG_LABELS[entry.type]}로 바꾸어 적어 보세요.\n보통형: ${entry.base}`);const inp=kgTag('textarea','keigo-write');inp.placeholder='일본어 경어 표현을 직접 입력하세요';inp.spellcheck=false;const draftKey=`kanjiKeigoDraftV2_${kgType}_${kgProgress.queue[0]}`;inp.value=get(draftKey)||'';inp.addEventListener('input',()=>{if(!kgRevealed)set(draftKey,inp.value)});box.append(msg,inp,kgButton('모범답안 확인','keigo-btn',()=>{if(!inp.value.trim()){inp.focus();return;}kgRevealed=true;inp.disabled=true;const card=kgTag('div','keigo-flash');card.style.marginTop='9px';card.append(kgAnswer(entry));box.append(card);box.querySelector('.keigo-btn').remove();kgGradeControls(box)}));}
 function kgGrade(known){const s=kgProgress;if(!kgRevealed||!s||s.completed||s.awaitingRetry||!s.queue.length)return;const id=s.queue.shift();remove(`kanjiKeigoDraftV2_${kgType}_${id}`);if(known)s.mastered.push(id);else s.failed.push(id);if(!s.queue.length){if(s.failed.length)s.awaitingRetry=true;else s.completed=true;}kgSave();kgRender();}
-function kgQuestion(){const box=kgClear(),arr=KEIGO_Q.filter(x=>kgType==='all'||x.type===kgType);if(!arr.length){box.append(kgTag('p','','현재 분류의 문제가 없습니다.'));return;}const possible=arr.map((_,i)=>i).filter(i=>i!==kgLastQuestion);const choicesIdx=possible.length?possible:arr.map((_,i)=>i);const idx=choicesIdx[Math.floor(Math.random()*choicesIdx.length)];kgLastQuestion=idx;const q=arr[idx];box.append(kgTag('div','keigo-question',q.q));const opts=q.choices.slice();for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}const row=kgTag('div','keigo-choices');box.append(row);for(const opt of opts){row.append(kgButton(opt,'keigo-choice',()=>{if(row.dataset.answered)return;row.dataset.answered='yes';const good=opt===q.correct;kgQuizStats.total++;if(good)kgQuizStats.correct++;set(kgQuizKey(),kgQuizStats);kgEl('keigoCount').textContent=`정답 ${kgQuizStats.correct} / ${kgQuizStats.total}`;kgEl('keigoMeterFill').style.width=`${100*kgQuizStats.correct/kgQuizStats.total}%`;for(const b of row.querySelectorAll('button')){b.disabled=true;if(b.textContent===q.correct)b.classList.add('ok');else if(b.textContent===opt)b.classList.add('bad')}box.append(kgTag('div','keigo-feedback',(good?'정답입니다! ':'한 번 더 비교해 보세요. ')+'\n'+q.why),kgButton('다음 문제 →','keigo-btn',kgQuestion));}));}}
+function kgQuestion(){const box=kgClear(),arr=KEIGO_Q.filter(x=>kgType==='all'||x.type===kgType);if(!arr.length){box.append(kgTag('p','','현재 분류의 문제가 없습니다.'));return;}const possible=arr.map((_,i)=>i).filter(i=>i!==kgLastQuestion);const choicesIdx=possible.length?possible:arr.map((_,i)=>i);const idx=choicesIdx[Math.floor(Math.random()*choicesIdx.length)];kgLastQuestion=idx;const q=arr[idx];box.append(kgTag('div','keigo-question',q.q));const opts=q.choices.slice();for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}const row=kgTag('div','keigo-choices');box.append(row);for(const opt of opts){row.append(kgButton(opt,'keigo-choice',()=>{if(row.dataset.answered)return;row.dataset.answered='yes';const good=opt===q.correct;kgQuizStats.total++;if(good)kgQuizStats.correct++;save(kgQuizKey(),kgQuizStats);kgEl('keigoCount').textContent=`정답 ${kgQuizStats.correct} / ${kgQuizStats.total}`;kgEl('keigoMeterFill').style.width=`${100*kgQuizStats.correct/kgQuizStats.total}%`;for(const b of row.querySelectorAll('button')){b.disabled=true;if(b.textContent===q.correct)b.classList.add('ok');else if(b.textContent===opt)b.classList.add('bad')}box.append(kgTag('div','keigo-feedback',(good?'정답입니다! ':'한 번 더 비교해 보세요. ')+'\n'+q.why),kgButton('다음 문제 →','keigo-btn',kgQuestion));}));}}
 function kgSwitch(type,mode){if(type)kgType=type;if(mode)kgMode=mode;set('kanjiKeigoTypeV2',kgType);set('kanjiKeigoModeV2',kgMode);kgLastQuestion=-1;kgLoad();kgRender();}
 document.querySelectorAll('[data-keigo-type]').forEach(b=>b.onclick=()=>kgSwitch(b.dataset.keigoType,null));
 document.querySelectorAll('[data-keigo-mode]').forEach(b=>b.onclick=()=>kgSwitch(null,b.dataset.keigoMode));
-kgEl('keigoReset').onclick=()=>{if(!confirm('현재 선택한 경어 학습 기록을 초기화할까요?'))return;if(kgMode==='quiz'){kgQuizStats={correct:0,total:0};set(kgQuizKey(),kgQuizStats);}else{kgProgress=kgDefault();kgSave();}kgRender();};
+kgEl('keigoReset').onclick=()=>{if(!confirm('현재 선택한 경어 학습 기록을 초기화할까요?'))return;if(kgMode==='quiz'){kgQuizStats={correct:0,total:0};save(kgQuizKey(),kgQuizStats);}else{kgProgress=kgDefault();kgSave();}kgRender();};
 const kgSavedType=get('kanjiKeigoTypeV2'),kgSavedMode=get('kanjiKeigoModeV2');
 kgType=KG_LABELS[kgSavedType]?kgSavedType:'all';kgMode=['flash','quiz','write'].includes(kgSavedMode)?kgSavedMode:'flash';
 kgLoad();kgRender();
 
+const finalStudy = (() => {
+ const configKey='kanjiFinalTrainerConfigV1';
+ const recordKey='kanjiFinalTrainerWordsV1';
+ const sessionKey='kanjiFinalTrainerSessionV1';
+ const courseKeys=new Map();
+ const elapsedDay=86400000;
+ const intervals=[1,3,7,14,30];
+ const today=()=>dateNumber(new Date());
+ const units=[...new Set(examWords.map(row=>row[0]))];
+ const directions=['reading','meaning','writing'];
+ const modes=['daily','new','review','all','weak','favorite','test'];
+ // The original row is the identity. Homographs retain distinct progress records.
+ const rowKey=(row)=>JSON.stringify(row);
+ const rows=new Map(examWords.map(row=>[rowKey(row),row]));
+ let session=null;
+ let revealed=false;
+ let composing=false;
+
+ function dateNumber(value){
+  if(value instanceof Date) return Date.UTC(value.getFullYear(),value.getMonth(),value.getDate())/elapsedDay;
+  return /^\d{4}-\d\d-\d\d$/.test(value)?Date.parse(value+'T00:00:00Z')/elapsedDay:NaN;
+ }
+ function getMap(key){
+  const value=load(key);
+  return value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+ }
+ // Legacy queues are indexed within each scope, so preserve each saved scope order.
+ function legacyProgress(){
+  const seen=new Set(),weak=new Set();
+  for(const [key,scope] of examScopes){
+   const old=load('kanjiFinalCycleV1_'+key);
+   if(!old)continue;
+   if(!courseKeys.has(key))courseKeys.set(key,scope.units.flatMap(unit=>examWords.filter(row=>row[0]===unit).map(rowKey)));
+   const ids=courseKeys.get(key);
+   for(const field of ['mastered','failed','wrongEver']){
+    if(!Array.isArray(old[field]))continue;
+    for(const index of old[field]){
+     if(!Number.isInteger(index)||!ids[index])continue;
+     seen.add(ids[index]);
+     if(field!=='mastered')weak.add(ids[index]);
+    }
+   }
+  }
+  return {seen,weak};
+ }
+ function scope(){
+  const selected=new Set([...$('examUnits').querySelectorAll(':checked')].map(input=>Number(input.value)));
+  const records=getMap(recordKey),legacy=legacyProgress(),stars=getMap(courseDefs.finalExam.fav);
+  return [...rows].filter(([,row])=>selected.has(row[0])).map(([id,row])=>{
+   const record=records[id];
+   const tracked=Number.isInteger(record?.due)&&Number.isInteger(record?.level);
+   return {id,row,fresh:!tracked&&!legacy.seen.has(id),weak:tracked?record.level===0:legacy.weak.has(id),due:tracked?record.due:today(),level:tracked?record.level:0,star:!!stars[wordKey(row)]};
+  });
+ }
+ function remainingDays(){
+  return dateNumber($('examDate').value)-today();
+ }
+ function goal(){
+  return Math.max(1,Math.min(rows.size,Math.trunc(Number($('examGoal').value))||25));
+ }
+ function plan(){
+  const entries=scope();
+  const fresh=entries.filter(entry=>entry.fresh);
+  const reviewed=entries.filter(entry=>!entry.fresh);
+  const due=reviewed.filter(entry=>entry.due<=today()).sort((a,b)=>Number(b.weak)-Number(a.weak)||a.due-b.due);
+  const weak=reviewed.filter(entry=>entry.weak);
+  const remaining=remainingDays();
+  const records=getMap(recordKey);
+  const addedToday=entries.filter(entry=>records[entry.id]?.introduced===today()).length;
+  const suggested=remaining>=0?Math.ceil((fresh.length+addedToday)/Math.max(1,remaining-1)):0;
+  const target=Math.max(goal(),suggested);
+  return {entries,fresh,reviewed,due,weak,remaining,allowance:Math.max(0,target-addedToday)};
+ }
+ function syncSetup(persist=false){
+  const data=plan();
+  const mastered=data.reviewed.filter(entry=>entry.level>=3).length;
+  $('examNewCount').textContent=data.fresh.length;
+  $('examDueCount').textContent=data.due.length;
+  $('examWeakCount').textContent=data.weak.length;
+  $('examDoneCount').textContent=mastered;
+  $('examMeter').max=Math.max(1,data.entries.length);
+  $('examMeter').value=mastered;
+  $('examMeter').setAttribute('aria-valuetext',mastered+' / '+data.entries.length+'개 숙련');
+  const dayLabel=data.remaining<0?'시험일 경과':data.remaining===0?'시험 당일':Number.isFinite(data.remaining)?'시험 D-'+data.remaining:'';
+  const todayLabel='오늘 복습 '+data.due.length+'개 · 신규 '+Math.min(data.fresh.length,data.allowance)+'개';
+  $('examAdvice').textContent=data.entries.length
+   ?[dayLabel,data.entries.length+'개 범위',todayLabel].filter(Boolean).join(' · ')
+   : '시험 범위를 한 일차 이상 선택하세요.';
+  $('examAll').disabled=data.entries.length===rows.size;
+  $('examStart').disabled=!data.entries.length;
+  const resuming=!!session&&session.index<session.questions.length;
+  $('examStart').textContent=resuming?'새 학습 시작':$('examMode').selectedOptions[0].textContent.split(' · ')[0]+' 시작';
+  $('examSetup').classList.toggle('has-active-session',resuming);
+  $('examResume').classList.toggle('is-hidden',!session);
+  $('examResume').textContent=resuming?'이어서 학습':'최근 결과';
+  if(persist){
+   $('examStatus').textContent='';
+   save(configKey,{
+    units:[...$('examUnits').querySelectorAll(':checked')].map(input=>Number(input.value)),
+    date:$('examDate').value,goal:goal(),mode:$('examMode').value,direction:$('examDirection').value
+   });
+  }
+ }
+ function open(){
+  delete document.body.dataset.examPractice;
+  $('examPractice').classList.add('is-hidden');
+  $('examSetup').classList.remove('is-hidden');
+  syncSetup();
+ }
+ function start(){
+  const data=plan(),mode=$('examMode').value,direction=$('examDirection').value;
+  const decks={
+   daily:()=>[...data.due,...data.fresh.slice(0,data.allowance)],
+   new:()=>data.fresh.slice(0,data.allowance),
+   review:()=>data.reviewed,
+   all:()=>data.entries,
+   weak:()=>data.weak,
+   favorite:()=>data.entries.filter(entry=>entry.star),
+   test:()=>shuffle([...data.entries]).slice(0,30)
+  };
+  const deck=decks[mode]();
+  if(!deck.length){
+   $('examStatus').textContent='이 방식으로 학습할 단어가 없습니다. 범위나 방식을 바꿔 보세요.';
+   return;
+  }
+  if(session&&session.index<session.questions.length&&!confirm('진행 중인 세션을 종료하고 새 학습을 시작할까요? 채점한 단어 기록은 보존됩니다.'))return;
+  const questions=deck.map((entry,index)=>({
+   id:entry.id,
+   direction:direction==='mixed'?directions[index%directions.length]:direction
+  }));
+  session={mode,questions,index:0,answers:[]};
+  save(sessionKey,session);
+  $('examStatus').textContent='';
+  renderQuestion();
+ }
+ function validSession(value){
+  return modes.includes(value?.mode)&&Array.isArray(value.questions)&&value.questions.length>0&&value.questions.length<=rows.size&&
+   Number.isInteger(value.index)&&value.index>=0&&value.index<=value.questions.length&&
+   Array.isArray(value.answers)&&value.answers.length===value.index&&
+   value.questions.every(q=>q&&rows.has(q.id)&&directions.includes(q.direction))&&
+   value.answers.every(a=>a&&typeof a.known==='boolean'&&typeof a.input==='string');
+ }
+ const normalize=(value)=>value.normalize('NFKC').trim().replace(/\s+/g,'');
+ const kana=(value)=>normalize(value).replace(/[ァ-ヶ]/g,char=>String.fromCharCode(char.charCodeAt(0)-96));
+ function expected(row,direction){
+  return row[{reading:2,meaning:3,writing:1}[direction]];
+ }
+ function exact(input,row,direction){
+  if(!input.trim())return false;
+  const value=expected(row,direction);
+  if(direction==='reading'){
+   // The original uses slashes and parentheses for alternate readings.
+   const choices=value.split(/[/／()（）]/u).filter(part=>part.trim());
+   return choices.some(answer=>kana(input)===kana(answer));
+  }
+  const allowed=direction==='meaning'?[value,...value.split(/[,，;；](?![^()]*\))/u)]:[value];
+  return allowed.some(answer=>normalize(answer)===normalize(input));
+ }
+ function current(){
+  return session.questions[session.index];
+ }
+ function renderQuestion(){
+  $('examSetup').classList.add('is-hidden');
+  $('examPractice').classList.remove('is-hidden');
+  const q=current();
+  if(q)document.body.dataset.examPractice='question';
+  else delete document.body.dataset.examPractice;
+  $('examPromptCard').classList.toggle('is-hidden',!q);
+  $('examResult').classList.toggle('is-hidden',!!q);
+  $('examStar').classList.toggle('is-hidden',!q);
+  $('examPosition').textContent=q?(session.index+1)+' / '+session.questions.length:'완료';
+  $('examSessionMeter').max=session.questions.length;
+  $('examSessionMeter').value=session.index;
+  revealed=false;
+  composing=false;
+  if(!q){renderResult();return;}
+  const row=rows.get(q.id);
+  const writing=q.direction==='writing';
+  $('examInput').value='';
+  $('examInstruction').textContent={reading:'히라가나로 읽기를 적으세요.',meaning:'한국어 뜻을 적으세요.',writing:'읽기와 뜻을 보고 일본어 표기를 적으세요.'}[q.direction]+' '+row[0]+'일차';
+  const prompt=$('examPrompt');
+  prompt.lang=writing?'ko':'ja';
+  prompt.textContent=writing?row[3]:row[1];
+  if(writing){
+   const reading=document.createElement('span');
+   reading.lang='ja';
+   reading.className='exam-prompt-hint';
+   reading.textContent=row[2];
+   prompt.append(reading);
+  }else if(examWords.some(other=>other[1]===row[1]&&other[2]!==row[2])){
+   const context=document.createElement('small');
+   context.className='exam-prompt-hint';
+   context.lang=q.direction==='reading'?'ko':'ja';
+   context.textContent=q.direction==='reading'?row[3]:row[2];
+   prompt.append(context);
+  }
+  $('examSolution').classList.add('is-hidden');
+  $('examAnswerForm').classList.remove('is-hidden');
+  $('examCheck').textContent=session.mode==='test'?'답안 제출':'정답 확인';
+  updateStar(row);
+  focusPractice(prompt);
+ }
+ function focusPractice(element){
+  if(matchMedia('(max-width: 700px), (pointer: coarse) and (max-height: 500px)').matches){
+   window.scrollTo(0,0);
+   element.focus({preventScroll:true});
+  }else element.focus();
+ }
+ function updateStar(row){
+  const isStar=!!getMap(courseDefs.finalExam.fav)[wordKey(row)];
+  $('examStar').classList.toggle('active',isStar);
+  $('examStar').setAttribute('aria-pressed',String(isStar));
+  $('examStar').setAttribute('aria-label',isStar?'즐겨찾기 해제':'즐겨찾기 추가');
+ }
+ function reveal(skip){
+  const q=current();
+  if(!q||revealed)return;
+  const row=rows.get(q.id);
+  if(skip)$('examInput').value='';
+  const input=$('examInput').value.trim();
+  if(!skip&&!input){$('examInput').focus();return;}
+  if(session.mode==='test'){grade(exact(input,row,q.direction));return;}
+  revealed=true;
+  document.body.dataset.examPractice='answer';
+  $('examAnswerForm').classList.add('is-hidden');
+  $('examOwn').textContent=input?'내 답 · '+input:'내 답 · 미응답';
+  $('examWord').textContent=row[1];
+  $('examReading').textContent=row[2];
+  $('examMeaning').textContent=row[3];
+  $('examKnow').disabled=skip;
+  $('examSolution').classList.remove('is-hidden');
+  focusPractice($('examSolutionTitle'));
+ }
+ function grade(known){
+  revealed=false;
+  const q=current();
+  if(!q)return;
+  const input=$('examInput').value.trim(),records=getMap(recordKey),prior=records[q.id],day=today();
+  const previous=Math.max(0,Math.min(intervals.length,Number(prior?.level)||0));
+  const level=known?Math.min(intervals.length,previous+(prior?.lastSuccess===day?0:1)):0;
+  const introduced=prior?.introduced??(legacyProgress().seen.has(q.id)?null:day);
+  records[q.id]={
+   level,due:known?day+intervals[Math.max(0,level-1)]:day,
+   lastSuccess:known?day:null,introduced
+  };
+  save(recordKey,records);
+  session.answers.push({input,known});
+  session.index++;
+  save(sessionKey,session);
+  renderQuestion();
+ }
+ function renderResult(){
+  const box=$('examResult'),correct=session.answers.filter(answer=>answer.known).length;
+  const head=document.createElement('h2');
+  head.tabIndex=-1;
+  head.textContent=session.mode==='test'?'실전 테스트 결과':'학습 완료';
+  const summary=document.createElement('p');
+  summary.textContent='정확히 회상 '+correct+' / '+session.answers.length+'개 · 오답은 집중 복습에 포함됩니다.';
+  box.replaceChildren(head,summary);
+  head.focus();
+  if(session.mode!=='test')return;
+  const notes=document.createElement('p');
+  notes.textContent='입력한 답을 등록된 답과 비교했습니다. 의미가 같은 다른 표현은 아래 답안에서 직접 확인하세요.';
+  const list=document.createElement('ol');
+  session.answers.forEach((answer,index)=>{
+   if(answer.known)return;
+   const q=session.questions[index],row=rows.get(q.id),item=document.createElement('li');
+   item.textContent=row[1]+'（'+row[2]+'） · 내 답 '+(answer.input||'미응답')+' · 등록 답 '+expected(row,q.direction);
+   list.append(item);
+  });
+  box.append(notes,list);
+ }
+
+ function init(){
+  const config=getMap(configKey);
+  const selected=Array.isArray(config.units)?config.units:units;
+  for(const unit of units){
+   const label=document.createElement('label'),input=document.createElement('input');
+   input.type='checkbox';
+   input.value=unit;
+   input.checked=selected.includes(unit);
+   input.onchange=()=>syncSetup(true);
+   label.append(input,unit+'일차');
+   $('examUnits').append(label);
+  }
+  $('examAll').onclick=()=>{
+   for(const input of $('examUnits').querySelectorAll('input'))input.checked=true;
+   syncSetup(true);
+  };
+  const saved=load(sessionKey);
+  if(validSession(saved))session=saved;
+  $('examDate').value=config.date||'';
+  $('examGoal').value=config.goal||25;
+  $('examMode').value=modes.includes(config.mode)?config.mode:'daily';
+  $('examDirection').value=directions.includes(config.direction)?config.direction:'mixed';
+  for(const id of ['examDate','examMode','examDirection'])$(id).onchange=()=>syncSetup(true);
+  $('examGoal').onchange=()=>{$('examGoal').value=goal();syncSetup(true);};
+  $('examStart').onclick=start;
+  $('examExit').onclick=()=>{open();focusPractice($('examTitle'));};
+  $('examResume').onclick=renderQuestion;
+  const input=$('examInput');
+  input.addEventListener('compositionstart',()=>{composing=true;});
+  input.addEventListener('compositionend',()=>{composing=false;});
+  input.addEventListener('keydown',event=>{
+   if(event.key==='Enter'&&(composing||event.isComposing||event.keyCode===229))event.preventDefault();
+  });
+  $('examAnswerForm').onsubmit=event=>{
+   event.preventDefault();
+   if(!composing)reveal(false);
+  };
+  $('examSkip').onclick=()=>reveal(true);
+  $('examMiss').onclick=()=>{if(revealed)grade(false);};
+  $('examKnow').onclick=()=>{if(revealed&&!$('examKnow').disabled)grade(true);};
+  $('examStar').onclick=()=>{
+   const q=current();
+   if(!q)return;
+   const row=rows.get(q.id),key=wordKey(row),favoriteKey=courseDefs.finalExam.fav;
+   const updated=getMap(favoriteKey);
+   if(updated[key])delete updated[key];else updated[key]=true;
+   save(favoriteKey,updated);
+   if(active==='finalExam')favorites=updated;
+   updateStar(row);
+  };
+ }
+ return {init,open};
+})();
+function reportStorageError(){
+ const message=document.getElementById('storageStatus');
+ if(message)message.textContent='브라우저 저장소를 사용할 수 없습니다. 기록이 저장되지 않을 수 있습니다.';
+}
+function configureRecordTools(){
+ const theme=$('themeMode');
+ const system=matchMedia('(prefers-color-scheme: dark)');
+ const themes=['system','light','dark'];
+ theme.value=themes.includes(get('kanjiThemeV1'))?get('kanjiThemeV1'):'system';
+ const apply=()=>{
+  const mode=theme.value==='system'?(system.matches?'dark':'light'):theme.value;
+  document.documentElement.dataset.theme=mode;
+  document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#10221e':'#edf4f1';
+ };
+ theme.onchange=()=>{set('kanjiThemeV1',theme.value);apply();};
+ if(system.addEventListener)system.addEventListener('change',apply);
+ apply();
+
+ const status=$('storageStatus');
+ const allowed=key=>/^kanji(?:CycleV[56]_|Final|JLPT(?:Weak|Range)V1_|Favorites|SelectedCourse$|Category_|OrderMode$|Reading|Keigo|ThemeV1$|N[1-5](?:Day$|Quiz_d))/.test(key);
+ $('backupRecords').onclick=()=>{
+  try{
+   const records={};
+   for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(allowed(key))records[key]=localStorage.getItem(key);
+   }
+   const blob=new Blob([JSON.stringify({format:'kanji-study-backup',version:1,records},null,2)],{type:'application/json'});
+   const url=URL.createObjectURL(blob),link=document.createElement('a');
+   link.href=url;
+   link.download='kanji-study-backup.json';
+   link.click();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+   status.textContent='학습 기록 '+Object.keys(records).length+'개를 백업했습니다.';
+  }catch{reportStorageError();}
+ };
+ const picker=$('backupFile');
+ $('restoreRecords').onclick=()=>picker.click();
+ picker.onchange=async()=>{
+  const file=picker.files[0];
+  picker.value='';
+  if(!file)return;
+  let added=0,skipped=0;
+  try{
+   if(file.size>15*1024*1024)throw new Error('백업 파일이 너무 큽니다.');
+   const backup=JSON.parse(await file.text());
+   if(backup?.format!=='kanji-study-backup'||backup.version!==1||!backup.records||typeof backup.records!=='object'||Array.isArray(backup.records)){
+    throw new Error('칸지외우자 백업 JSON 파일을 선택하세요.');
+   }
+   const entries=Object.entries(backup.records);
+   if(!entries.every(([key,value])=>allowed(key)&&typeof value==='string'))throw new Error('백업의 기록 형식이 올바르지 않습니다.');
+   for(const [key,value] of entries){
+    const existing=localStorage.getItem(key);
+    if(existing!==null&&existing!==value){skipped++;continue;}
+    if(existing===null){localStorage.setItem(key,value);added++;}
+   }
+   if(added){
+    sessionStorage.setItem('kanjiRestoreNotice',added+'개 기록을 불러왔습니다. 충돌 '+skipped+'개는 이 브라우저의 기록을 유지했습니다.');
+    location.reload();
+   }else status.textContent='추가할 기록이 없습니다. 충돌 '+skipped+'개는 이 브라우저의 기록을 유지했습니다.';
+  }catch(error){status.textContent=(added?added+'개 복원 후 중단했습니다. ':'')+(error instanceof SyntaxError?'JSON 형식을 확인하세요.':error.message);}
+ };
+ try{
+  const notice=sessionStorage.getItem('kanjiRestoreNotice');
+  if(notice){status.textContent=notice;sessionStorage.removeItem('kanjiRestoreNotice');}
+ }catch{reportStorageError();}
+}
+finalStudy.init();
+configureRecordTools();
+setCourse(active,false,false);
 </script>
 </body>
 </html>
