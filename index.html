@@ -397,13 +397,12 @@ html,body{background:var(--app-base);color:var(--app-ink)}
 .exam-description,.exam-details,.exam-session-top{color:var(--app-muted);font-size:.9375rem;line-height:1.6}
 .exam-description{margin:4px 0 14px}
 .exam-days{margin:18px 0 10px;padding:0;border:0;min-width:0}
-.exam-days legend,.exam-grid label,#examAnswerForm label{font-weight:700;font-size:.9375rem;margin-bottom:6px}
+.exam-days legend,.exam-grid label,.exam-mode label{font-weight:700;font-size:.9375rem;margin-bottom:6px}
 #examUnits{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px}
 #examUnits label{display:flex;justify-content:center;align-items:center;gap:5px;padding:6px;min-height:44px;border-radius:9px;border:1px solid var(--app-line);background:var(--app-soft);cursor:pointer}
 #examUnits input{accent-color:var(--app-accent);margin:0}
 .exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.exam-grid input,.exam-grid select,#examInput{display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid var(--app-line);border-radius:9px;background:var(--app-card);color:var(--app-ink);font-weight:400}
-.exam-grid label input,.exam-grid label select{margin-top:5px}
+.exam-grid input,.exam-mode select{display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid var(--app-line);border-radius:9px;background:var(--app-card);color:var(--app-ink);font-weight:400;margin-top:5px}
 .exam-link,.exam-primary{min-height:44px;font-size:.9375rem;font-weight:750;padding:8px 12px;border:0;border-radius:9px}
 .exam-link{color:var(--app-accent);background:transparent;text-decoration:underline;text-underline-offset:3px}.exam-primary{background:var(--app-accent);color:var(--app-on);margin:8px 0}
 .exam-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0 6px}
@@ -412,9 +411,13 @@ html,body{background:var(--app-base);color:var(--app-ink)}
 #examStudySection progress{width:100%;height:8px;accent-color:var(--app-accent)}
 .exam-session-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
 #examPromptCard{text-align:center;background:var(--app-soft);border-radius:15px;margin-top:12px;padding:clamp(12px,4vw,26px)}
-.exam-prompt{font-size:clamp(1.4rem,6vw,2.5rem);font-weight:800;margin:10px 0 20px;overflow-wrap:anywhere}
-.exam-prompt rt{font-size:.48em;color:var(--app-accent)}
-#examAnswerForm{max-width:36rem;margin:auto}
+.exam-wordspace{display:grid;gap:6px;align-content:center;min-height:154px;max-width:36rem;margin:auto}
+.exam-prompt{font-size:clamp(1.6rem,6.5vw,3.25rem);font-weight:800;line-height:1.25;margin:0;overflow-wrap:anywhere}
+.exam-reading-slot,.exam-meaning-slot{min-height:1.5rem}
+#examReading,#examMeaning{margin:0;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+#examReading{color:var(--app-accent);font-size:1.125rem}
+.exam-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px auto 0;max-width:36rem}
+.exam-card-actions button[aria-expanded=true]{border-color:var(--app-accent)}
 .exam-details{margin-top:8px}.exam-details summary{cursor:pointer}
 .record-tools{text-align:center;margin-top:8px}.record-tools p{margin:0;color:var(--app-muted)}
 #themeMode{min-height:44px;max-width:100%;border:1px solid var(--app-line);border-radius:9px;background:var(--app-card);color:var(--app-ink);padding:4px;font-size:.875rem}
@@ -423,7 +426,7 @@ html,body{background:var(--app-base);color:var(--app-ink)}
 [data-theme=dark] :is(.headword,.reading,.meaning,.stats,.stats strong,.roundline,.read-heading h2,.read-heading p,.read-topic span,.read-progress,.read-write-label,.read-pickers label,.read-hinttext,.read-solution p,.keigo-heading h2,.keigo-heading p,.keigo-progress,.keigo-flash div,.keigo-flash small,.keigo-flash p,.keigo-source,.keigo-details,.list-reading,.list-meaning,.list-word,.tipbox b,.qprompt,.intermission p,.field label){color:var(--app-muted)}
 [data-theme=dark] :is(.choice.correct,.category-chip.selected,.keigo-filter.sel,.keigo-mode.sel){background:var(--app-accent);color:var(--app-on)}
 [data-theme=dark] .choice.wrong{background:#693935;color:#fff}
-@media(max-width:510px){.exam-grid{grid-template-columns:minmax(0,1fr);gap:6px}#examSolution .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:510px){.exam-grid{grid-template-columns:minmax(0,1fr);gap:6px}}
 
 #examPlanSettings .exam-grid{margin-top:10px}
 .exam-start-actions{display:flex;flex-wrap:wrap;gap:8px}
@@ -431,11 +434,6 @@ html,body{background:var(--app-base);color:var(--app-ink)}
 #examResume:not(.is-hidden),.has-active-session #examStart{border:1px solid var(--app-line);background:var(--app-soft);color:var(--app-accent)}
 .has-active-session #examResume:not(.is-hidden){background:var(--app-accent);color:var(--app-on)}
 #examStatus:empty{display:none}
-.exam-prompt-hint{display:block;margin-top:6px;font-size:clamp(1rem,3vw,1.2rem);font-weight:650;color:var(--app-muted)}
-.exam-answer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.exam-answer-actions button{margin:0}
-#examSolutionTitle{margin:0;font-size:1rem;color:var(--app-muted)}
-#examOwn{overflow-wrap:anywhere}
 
 @media(max-width:700px), (pointer:coarse) and (max-height:500px){
  .page{
@@ -456,7 +454,7 @@ html,body{background:var(--app-base);color:var(--app-ink)}
  .tip-toggle,#examUnits label,.exam-primary,.exam-link{min-height:44px}
  .daybar button,.star{min-width:44px}
  .picker,.catalog-search,.read-select,.read-input,#keigoMain textarea,#keigoMain input,.qmode select,
- .settings-box select,.exam-grid input,.exam-grid select,#examInput{font-size:1rem}
+ .settings-box select,.exam-grid input,.exam-mode select{font-size:1rem}
  .category-strip,.keigo-types{flex-wrap:wrap}
  .category-chip,.keigo-filter,.keigo-mode,.choice,.action,.read-check,.keigo-btn,.keigo-actions button{font-size:.9375rem}
  .settings-box select{max-width:100%;min-height:44px}
@@ -477,7 +475,7 @@ html,body{background:var(--app-base);color:var(--app-ink)}
  #examAll{padding-inline:0}
  #examAdvice{margin:0 0 9px;font-size:.875rem;line-height:1.45}
  .exam-start-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
- .exam-start-actions button,.exam-answer-actions button,#examSolution .action{min-height:48px;font-size:1rem}
+ .exam-start-actions button,.exam-card-actions button,#examRetry{min-height:48px;font-size:1rem}
  #examStart{grid-row:1}
  .has-active-session #examStart{grid-row:auto}
  .exam-metrics{margin-top:10px}
@@ -489,16 +487,10 @@ html,body{background:var(--app-base);color:var(--app-ink)}
  body[data-exam-practice] #examStudySection{padding:12px}
  #examPromptCard{padding:12px;margin-top:6px}
  #examInstruction{margin:0;font-size:.9375rem;line-height:1.45}
- .exam-prompt{margin:7px 0 12px;font-size:clamp(1.5rem,8.3vw,2.5rem);line-height:1.4}
- #examPromptCard form{text-align:left}
- #examInput{min-height:48px;scroll-margin-block:12px}
- #examAnswerForm label{display:block;margin-bottom:4px}
+ .exam-prompt{font-size:clamp(1.6rem,8.3vw,2.75rem)}
  #examPractice #examStar{width:44px;height:44px}
  #examPosition{font-variant-numeric:tabular-nums;font-weight:700}
  #examSessionMeter{display:block;margin:3px 0}
- body[data-exam-practice=answer] .exam-question{display:none}
- #examMeaning{margin:0 0 8px;font-weight:700;overflow-wrap:anywhere}
- #examOwn{margin-bottom:8px}
 }
 @media(max-width:360px){
  .brand p{display:none}
@@ -506,6 +498,7 @@ html,body{background:var(--app-base);color:var(--app-ink)}
 }
 @media(max-width:700px) and (max-height:475px) and (orientation:landscape){
  #examPromptCard{padding:8px 12px}
+ .exam-wordspace{min-height:108px}
  .exam-prompt{font-size:1.55rem}
 }
 </style>
@@ -655,7 +648,7 @@ html,body{background:var(--app-base);color:var(--app-ink)}
       <div>숙련<strong id="examDoneCount">0</strong></div>
     </div>
     <progress id="examMeter" max="148" value="0" aria-label="선택 범위 숙련 단어"></progress>
-    <div class="exam-grid">
+    <div class="exam-mode">
       <label>학습 방식
         <select id="examMode">
           <option value="daily">오늘 학습 · 복습 후 신규</option>
@@ -664,15 +657,6 @@ html,body{background:var(--app-base);color:var(--app-ink)}
           <option value="all">선택 범위 전체 학습</option>
           <option value="weak">오답 집중</option>
           <option value="favorite">즐겨찾기 복습</option>
-          <option value="test">실전 테스트 · 최대 30문제</option>
-        </select>
-      </label>
-      <label>출제 방향
-        <select id="examDirection">
-          <option value="mixed">혼합</option>
-          <option value="reading">한자 → 읽기</option>
-          <option value="meaning">한자 → 한국어 뜻</option>
-          <option value="writing">한국어 뜻 + 읽기 → 일본어 표기</option>
         </select>
       </label>
     </div>
@@ -682,33 +666,30 @@ html,body{background:var(--app-base);color:var(--app-ink)}
       <label>하루 신규 목표 <input id="examGoal" type="number" min="1" max="148" step="1" value="25"></label>
     </div>
     </details>
-    <details class="exam-details"><summary>복습 일정과 숙련도 기준</summary><p>정확히 회상할 때마다 다음 복습을 1·3·7·14·30일 뒤로 잡습니다. 오답은 오늘 다시 볼 목록에 들어갑니다. 서로 다른 날에 세 번 이상 연속으로 회상하면 숙련으로 표시합니다. 기존 회독 기록으로 학습 여부와 오답을 확인하고, 새 복습 간격은 이 화면에서 답을 채점한 뒤부터 계산합니다.</p></details>
+    <details class="exam-details"><summary>회독과 복습 일정</summary><p>후리가나와 뜻은 각각 눌러 확인합니다. 다시 외우기로 표시한 단어는 이번 순서가 끝나면 모아서 다시 봅니다. 외웠음으로 표시한 단어는 숙련도에 따라 1·3·7·14·30일 뒤 복습에 들어갑니다.</p></details>
   </div>
   <div id="examPractice" class="is-hidden">
     <div class="exam-session-top"><button type="button" id="examExit" class="exam-link">학습 설정으로</button><span id="examPosition"></span><button type="button" id="examStar" class="star" aria-label="즐겨찾기 추가" aria-pressed="false">★</button></div>
     <progress id="examSessionMeter" max="1" value="0" aria-label="세션 진행률"></progress>
     <div id="examPromptCard">
-      <div class="exam-question">
-        <p id="examInstruction" class="exam-description"></p>
-        <p id="examPrompt" tabindex="-1" class="exam-prompt"></p>
+      <p id="examInstruction" class="exam-description"></p>
+      <div class="exam-wordspace">
+        <div class="exam-reading-slot"><p id="examReading" class="is-hidden" lang="ja"></p></div>
+        <p id="examPrompt" tabindex="-1" class="exam-prompt" lang="ja"></p>
+        <div class="exam-meaning-slot"><p id="examMeaning" class="is-hidden"></p></div>
       </div>
-      <form id="examAnswerForm">
-        <label for="examInput">내 답</label>
-        <input id="examInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="examInstruction">
-        <div class="exam-answer-actions">
-          <button type="button" class="exam-link" id="examSkip">모르겠어요</button>
-          <button class="exam-primary" id="examCheck" type="submit">정답 확인</button>
-        </div>
-      </form>
-      <div id="examSolution" class="is-hidden" aria-live="polite">
-        <h2 id="examSolutionTitle" tabindex="-1">정답</h2>
-        <p class="exam-prompt"><ruby lang="ja"><span id="examWord"></span><rt id="examReading"></rt></ruby></p>
-        <p id="examMeaning"></p>
-        <p id="examOwn" class="exam-description"></p>
-        <div class="exam-grid"><button type="button" class="action bad" id="examMiss">다시 외우기</button><button type="button" class="action good" id="examKnow">정확히 회상함</button></div>
+      <div class="exam-card-actions">
+        <button type="button" class="action alt" id="examShowReading" aria-controls="examReading" aria-expanded="false">후리가나 보기</button>
+        <button type="button" class="action alt" id="examShowMeaning" aria-controls="examMeaning" aria-expanded="false">한국어 뜻 보기</button>
+        <button type="button" class="action bad" id="examMiss">다시 외우기</button>
+        <button type="button" class="action good" id="examKnow">외웠음</button>
       </div>
     </div>
-    <div id="examResult" class="is-hidden" aria-live="polite"></div>
+    <div id="examResult" class="is-hidden">
+      <h2 id="examResultTitle" tabindex="-1"></h2>
+      <p id="examResultSummary"></p>
+      <button type="button" id="examRetry" class="exam-primary is-hidden">오답만 다시 보기</button>
+    </div>
   </div>
 </section>
 <section class="record-tools" aria-label="학습 기록 관리">
@@ -1081,20 +1062,17 @@ kgLoad();kgRender();
 const finalStudy = (() => {
  const configKey='kanjiFinalTrainerConfigV1';
  const recordKey='kanjiFinalTrainerWordsV1';
- const sessionKey='kanjiFinalTrainerSessionV1';
+ const sessionKey='kanjiFinalTrainerSessionV2';
  const courseKeys=new Map();
  const elapsedDay=86400000;
  const intervals=[1,3,7,14,30];
  const today=()=>dateNumber(new Date());
  const units=[...new Set(examWords.map(row=>row[0]))];
- const directions=['reading','meaning','writing'];
- const modes=['daily','new','review','all','weak','favorite','test'];
+ const modes=['daily','new','review','all','weak','favorite'];
  // The original row is the identity. Homographs retain distinct progress records.
  const rowKey=(row)=>JSON.stringify(row);
  const rows=new Map(examWords.map(row=>[rowKey(row),row]));
  let session=null;
- let revealed=false;
- let composing=false;
 
  function dateNumber(value){
   if(value instanceof Date) return Date.UTC(value.getFullYear(),value.getMonth(),value.getDate())/elapsedDay;
@@ -1168,7 +1146,7 @@ const finalStudy = (() => {
    : '시험 범위를 한 일차 이상 선택하세요.';
   $('examAll').disabled=data.entries.length===rows.size;
   $('examStart').disabled=!data.entries.length;
-  const resuming=!!session&&session.index<session.questions.length;
+  const resuming=!!session&&remainingCards()>0;
   $('examStart').textContent=resuming?'새 학습 시작':$('examMode').selectedOptions[0].textContent.split(' · ')[0]+' 시작';
   $('examSetup').classList.toggle('has-active-session',resuming);
   $('examResume').classList.toggle('is-hidden',!session);
@@ -1177,7 +1155,7 @@ const finalStudy = (() => {
    $('examStatus').textContent='';
    save(configKey,{
     units:[...$('examUnits').querySelectorAll(':checked')].map(input=>Number(input.value)),
-    date:$('examDate').value,goal:goal(),mode:$('examMode').value,direction:$('examDirection').value
+    date:$('examDate').value,goal:goal(),mode:$('examMode').value
    });
   }
  }
@@ -1188,97 +1166,81 @@ const finalStudy = (() => {
   syncSetup();
  }
  function start(){
-  const data=plan(),mode=$('examMode').value,direction=$('examDirection').value;
+  const data=plan(),mode=$('examMode').value;
   const decks={
    daily:()=>[...data.due,...data.fresh.slice(0,data.allowance)],
    new:()=>data.fresh.slice(0,data.allowance),
    review:()=>data.reviewed,
    all:()=>data.entries,
    weak:()=>data.weak,
-   favorite:()=>data.entries.filter(entry=>entry.star),
-   test:()=>shuffle([...data.entries]).slice(0,30)
+   favorite:()=>data.entries.filter(entry=>entry.star)
   };
-  const deck=decks[mode]();
-  if(!deck.length){
+  const queue=decks[mode]().map(entry=>entry.id);
+  if(!queue.length){
    $('examStatus').textContent='이 방식으로 학습할 단어가 없습니다. 범위나 방식을 바꿔 보세요.';
    return;
   }
-  if(session&&session.index<session.questions.length&&!confirm('진행 중인 세션을 종료하고 새 학습을 시작할까요? 채점한 단어 기록은 보존됩니다.'))return;
-  const questions=deck.map((entry,index)=>({
-   id:entry.id,
-   direction:direction==='mixed'?directions[index%directions.length]:direction
-  }));
-  session={mode,questions,index:0,answers:[]};
+  if(session&&remainingCards()&&!confirm('진행 중인 회독 대신 새 회독을 시작할까요? 단어별 학습 기록은 보존됩니다.'))return;
+  session={queue,index:0,failed:[],total:queue.length,pass:1};
   save(sessionKey,session);
   $('examStatus').textContent='';
-  renderQuestion();
+  renderCard();
  }
  function validSession(value){
-  return modes.includes(value?.mode)&&Array.isArray(value.questions)&&value.questions.length>0&&value.questions.length<=rows.size&&
-   Number.isInteger(value.index)&&value.index>=0&&value.index<=value.questions.length&&
-   Array.isArray(value.answers)&&value.answers.length===value.index&&
-   value.questions.every(q=>q&&rows.has(q.id)&&directions.includes(q.direction))&&
-   value.answers.every(a=>a&&typeof a.known==='boolean'&&typeof a.input==='string');
+  if(!Array.isArray(value?.queue)||!Array.isArray(value.failed))return false;
+  const {queue,index,failed,total,pass}=value;
+  return Number.isInteger(total)&&total>=queue.length&&total<=rows.size&&queue.length>0&&
+   Number.isInteger(index)&&index>=0&&index<=queue.length&&Number.isInteger(pass)&&pass>=1&&
+   new Set(queue).size===queue.length&&queue.every(id=>rows.has(id))&&
+   new Set(failed).size===failed.length&&failed.every(id=>queue.slice(0,index).includes(id));
  }
- const normalize=(value)=>value.normalize('NFKC').trim().replace(/\s+/g,'');
- const kana=(value)=>normalize(value).replace(/[ァ-ヶ]/g,char=>String.fromCharCode(char.charCodeAt(0)-96));
- function expected(row,direction){
-  return row[{reading:2,meaning:3,writing:1}[direction]];
- }
- function exact(input,row,direction){
-  if(!input.trim())return false;
-  const value=expected(row,direction);
-  if(direction==='reading'){
-   // The original uses slashes and parentheses for alternate readings.
-   const choices=value.split(/[/／()（）]/u).filter(part=>part.trim());
-   return choices.some(answer=>kana(input)===kana(answer));
-  }
-  const allowed=direction==='meaning'?[value,...value.split(/[,，;；](?![^()]*\))/u)]:[value];
-  return allowed.some(answer=>normalize(answer)===normalize(input));
+ function loadSession(){
+  const saved=load(sessionKey);
+  if(validSession(saved))return saved;
+  // Keep previously saved typed-session data and reuse its card order and self-grades.
+  const previous=load('kanjiFinalTrainerSessionV1');
+  if(!Array.isArray(previous?.questions)||!Array.isArray(previous.answers)||previous.answers.length!==previous.index||
+   !previous.answers.every(answer=>typeof answer?.known==='boolean'))return null;
+  const queue=previous.questions.map(question=>question?.id);
+  const failed=queue.slice(0,previous.index).filter((_,index)=>!previous.answers[index].known);
+  const converted={queue,index:previous.index,failed,total:queue.length,pass:1};
+  return validSession(converted)?converted:null;
  }
  function current(){
-  return session.questions[session.index];
+  return session?.queue[session.index];
  }
- function renderQuestion(){
+ function remainingCards(){
+  return session.queue.length-session.index+session.failed.length;
+ }
+ function renderCard(){
   $('examSetup').classList.add('is-hidden');
   $('examPractice').classList.remove('is-hidden');
-  const q=current();
-  if(q)document.body.dataset.examPractice='question';
+  const id=current(),pending=remainingCards();
+  if(pending)document.body.dataset.examPractice='card';
   else delete document.body.dataset.examPractice;
-  $('examPromptCard').classList.toggle('is-hidden',!q);
-  $('examResult').classList.toggle('is-hidden',!!q);
-  $('examStar').classList.toggle('is-hidden',!q);
-  $('examPosition').textContent=q?(session.index+1)+' / '+session.questions.length:'완료';
-  $('examSessionMeter').max=session.questions.length;
-  $('examSessionMeter').value=session.index;
-  revealed=false;
-  composing=false;
-  if(!q){renderResult();return;}
-  const row=rows.get(q.id);
-  const writing=q.direction==='writing';
-  $('examInput').value='';
-  $('examInstruction').textContent={reading:'히라가나로 읽기를 적으세요.',meaning:'한국어 뜻을 적으세요.',writing:'읽기와 뜻을 보고 일본어 표기를 적으세요.'}[q.direction]+' '+row[0]+'일차';
-  const prompt=$('examPrompt');
-  prompt.lang=writing?'ko':'ja';
-  prompt.textContent=writing?row[3]:row[1];
-  if(writing){
-   const reading=document.createElement('span');
-   reading.lang='ja';
-   reading.className='exam-prompt-hint';
-   reading.textContent=row[2];
-   prompt.append(reading);
-  }else if(examWords.some(other=>other[1]===row[1]&&other[2]!==row[2])){
-   const context=document.createElement('small');
-   context.className='exam-prompt-hint';
-   context.lang=q.direction==='reading'?'ko':'ja';
-   context.textContent=q.direction==='reading'?row[3]:row[2];
-   prompt.append(context);
-  }
-  $('examSolution').classList.add('is-hidden');
-  $('examAnswerForm').classList.remove('is-hidden');
-  $('examCheck').textContent=session.mode==='test'?'답안 제출':'정답 확인';
-  updateStar(row);
-  focusPractice(prompt);
+  $('examPromptCard').classList.toggle('is-hidden',!id);
+  $('examResult').classList.toggle('is-hidden',!!id);
+  $('examStar').classList.toggle('is-hidden',!id);
+  $('examPosition').textContent=id?(session.index+1)+' / '+session.queue.length:pending?'복습 대기':'완료';
+  $('examSessionMeter').max=session.total;
+  $('examSessionMeter').value=session.total-pending;
+  if(!id){renderResult();return;}
+  const [unit,word,reading,meaning]=rows.get(id);
+  $('examInstruction').textContent=unit+'일차 · '+session.pass+'차 확인';
+  $('examPrompt').textContent=word;
+  $('examReading').textContent=reading;
+  $('examMeaning').textContent=meaning;
+  setReveal('Reading',false);
+  setReveal('Meaning',false);
+  updateStar(rows.get(id));
+  focusPractice($('examPrompt'));
+ }
+ function setReveal(part,visible){
+  const field=$('exam'+part),button=$('examShow'+part);
+  const label=part==='Reading'?'후리가나':'한국어 뜻';
+  field.classList.toggle('is-hidden',!visible);
+  button.setAttribute('aria-expanded',String(visible));
+  button.textContent=label+(visible?' 숨기기':' 보기');
  }
  function focusPractice(element){
   if(matchMedia('(max-width: 700px), (pointer: coarse) and (max-height: 500px)').matches){
@@ -1292,63 +1254,37 @@ const finalStudy = (() => {
   $('examStar').setAttribute('aria-pressed',String(isStar));
   $('examStar').setAttribute('aria-label',isStar?'즐겨찾기 해제':'즐겨찾기 추가');
  }
- function reveal(skip){
-  const q=current();
-  if(!q||revealed)return;
-  const row=rows.get(q.id);
-  if(skip)$('examInput').value='';
-  const input=$('examInput').value.trim();
-  if(!skip&&!input){$('examInput').focus();return;}
-  if(session.mode==='test'){grade(exact(input,row,q.direction));return;}
-  revealed=true;
-  document.body.dataset.examPractice='answer';
-  $('examAnswerForm').classList.add('is-hidden');
-  $('examOwn').textContent=input?'내 답 · '+input:'내 답 · 미응답';
-  $('examWord').textContent=row[1];
-  $('examReading').textContent=row[2];
-  $('examMeaning').textContent=row[3];
-  $('examKnow').disabled=skip;
-  $('examSolution').classList.remove('is-hidden');
-  focusPractice($('examSolutionTitle'));
- }
- function grade(known){
-  revealed=false;
-  const q=current();
-  if(!q)return;
-  const input=$('examInput').value.trim(),records=getMap(recordKey),prior=records[q.id],day=today();
+ function markCard(known){
+  const id=current();
+  if(!id)return;
+  const records=getMap(recordKey),prior=records[id],day=today();
   const previous=Math.max(0,Math.min(intervals.length,Number(prior?.level)||0));
   const level=known?Math.min(intervals.length,previous+(prior?.lastSuccess===day?0:1)):0;
-  const introduced=prior?.introduced??(legacyProgress().seen.has(q.id)?null:day);
-  records[q.id]={
+  const introduced=prior?.introduced??(legacyProgress().seen.has(id)?null:day);
+  records[id]={
    level,due:known?day+intervals[Math.max(0,level-1)]:day,
    lastSuccess:known?day:null,introduced
   };
   save(recordKey,records);
-  session.answers.push({input,known});
+  if(!known)session.failed.push(id);
   session.index++;
   save(sessionKey,session);
-  renderQuestion();
+  renderCard();
  }
  function renderResult(){
-  const box=$('examResult'),correct=session.answers.filter(answer=>answer.known).length;
-  const head=document.createElement('h2');
-  head.tabIndex=-1;
-  head.textContent=session.mode==='test'?'실전 테스트 결과':'학습 완료';
-  const summary=document.createElement('p');
-  summary.textContent='정확히 회상 '+correct+' / '+session.answers.length+'개 · 오답은 집중 복습에 포함됩니다.';
-  box.replaceChildren(head,summary);
-  head.focus();
-  if(session.mode!=='test')return;
-  const notes=document.createElement('p');
-  notes.textContent='입력한 답을 등록된 답과 비교했습니다. 의미가 같은 다른 표현은 아래 답안에서 직접 확인하세요.';
-  const list=document.createElement('ol');
-  session.answers.forEach((answer,index)=>{
-   if(answer.known)return;
-   const q=session.questions[index],row=rows.get(q.id),item=document.createElement('li');
-   item.textContent=row[1]+'（'+row[2]+'） · 내 답 '+(answer.input||'미응답')+' · 등록 답 '+expected(row,q.direction);
-   list.append(item);
-  });
-  box.append(notes,list);
+  const toReview=session.failed.length;
+  $('examResultTitle').textContent=toReview?session.pass+'차 확인 완료':'회독 완료';
+  $('examResultSummary').textContent=toReview
+   ?'다시 볼 단어 '+toReview+'개'
+   :'선택한 단어 '+session.total+'개를 모두 외웠어요.';
+  $('examRetry').classList.toggle('is-hidden',!toReview);
+  focusPractice($('examResultTitle'));
+ }
+ function retry(){
+  if(current()||!session?.failed.length)return;
+  session={queue:session.failed,index:0,failed:[],total:session.total,pass:session.pass+1};
+  save(sessionKey,session);
+  renderCard();
  }
 
  function init(){
@@ -1367,34 +1303,24 @@ const finalStudy = (() => {
    for(const input of $('examUnits').querySelectorAll('input'))input.checked=true;
    syncSetup(true);
   };
-  const saved=load(sessionKey);
-  if(validSession(saved))session=saved;
+  session=loadSession();
   $('examDate').value=config.date||'';
   $('examGoal').value=config.goal||25;
-  $('examMode').value=modes.includes(config.mode)?config.mode:'daily';
-  $('examDirection').value=directions.includes(config.direction)?config.direction:'mixed';
-  for(const id of ['examDate','examMode','examDirection'])$(id).onchange=()=>syncSetup(true);
+  $('examMode').value=modes.includes(config.mode)?config.mode:config.mode==='test'?'all':'daily';
+  for(const id of ['examDate','examMode'])$(id).onchange=()=>syncSetup(true);
   $('examGoal').onchange=()=>{$('examGoal').value=goal();syncSetup(true);};
   $('examStart').onclick=start;
   $('examExit').onclick=()=>{open();focusPractice($('examTitle'));};
-  $('examResume').onclick=renderQuestion;
-  const input=$('examInput');
-  input.addEventListener('compositionstart',()=>{composing=true;});
-  input.addEventListener('compositionend',()=>{composing=false;});
-  input.addEventListener('keydown',event=>{
-   if(event.key==='Enter'&&(composing||event.isComposing||event.keyCode===229))event.preventDefault();
-  });
-  $('examAnswerForm').onsubmit=event=>{
-   event.preventDefault();
-   if(!composing)reveal(false);
-  };
-  $('examSkip').onclick=()=>reveal(true);
-  $('examMiss').onclick=()=>{if(revealed)grade(false);};
-  $('examKnow').onclick=()=>{if(revealed&&!$('examKnow').disabled)grade(true);};
+  $('examResume').onclick=renderCard;
+  $('examShowReading').onclick=()=>setReveal('Reading',$('examReading').classList.contains('is-hidden'));
+  $('examShowMeaning').onclick=()=>setReveal('Meaning',$('examMeaning').classList.contains('is-hidden'));
+  $('examMiss').onclick=()=>markCard(false);
+  $('examKnow').onclick=()=>markCard(true);
+  $('examRetry').onclick=retry;
   $('examStar').onclick=()=>{
-   const q=current();
-   if(!q)return;
-   const row=rows.get(q.id),key=wordKey(row),favoriteKey=courseDefs.finalExam.fav;
+   const id=current();
+   if(!id)return;
+   const row=rows.get(id),key=wordKey(row),favoriteKey=courseDefs.finalExam.fav;
    const updated=getMap(favoriteKey);
    if(updated[key])delete updated[key];else updated[key]=true;
    save(favoriteKey,updated);
